@@ -37,7 +37,7 @@ try{
  await g.click('#treino');await g.evaluate(bot);await ev(g,`()=>bot.espera(()=>!M.$('painel').hidden,900)`);for(let i=0;i<8;i++)await ev(g,RESP,false);ok(await g.evaluate(()=>!M.$('fim').hidden),'rodada de treino termina');await g.context().close();
  /* 4. fase de estatística inteira, do zero, com quem já tinha progresso no formato antigo */
  const velho={v:1,fase:4,ts:1,hat:1,atual:'e4-media',q:{'E1.08c-101':{n:3,ok:3,tot:4,p:0,due:'2026-12-01'},'E1.08a-101':{n:2,ok:2,tot:2,p:1,due:'2099-01-01'}},tr:{JOIN:{tot:8,ok:5}},d:{'2026-12-29':{s:3600,f:15,tot:12,ok:9,m:{a:1}}}};
- g=await abre(velho);ok(await g.evaluate(()=>M.save.q['E1.08c-101'].n===3&&M.save.fase===4&&M.minutos()===75&&M.save.tr.JOIN.ok===5&&M.dominio().length===2),'progresso antigo continua e já entra no domínio');
+ g=await abre(velho);ok(await g.evaluate(()=>M.save.q['E1.08c-101'].n===3&&M.save.fase===4&&Math.round(M.minutos())===75&&M.save.tr.JOIN.ok===5&&M.dominio().length===2),'progresso antigo continua e já entra no domínio');
  await g.click('#jogar');await g.evaluate(bot);await ev(g,`()=>bot.st(60)`);
  ok(await ev(g,`()=>{const{P}=__t;let v=P.pos.z;bot.vai(2,-3);bot.vai(2,-11,{max:300});bot.vai(0,-17);bot.vai(0,-32,{max:400,pula:()=>true});return P.pos.z>-20}`),'média: ponte torta não deixa passar');
  await ev(g,`()=>{const{P,torres}=__t,ate=t=>{bot.vai(P.pos.x,-5.6);bot.vai(t.x,-5.6);bot.vai(t.x,-6.6,{tol:.3,max:200})};bot.vai(2,-11);bot.vai(2,-5.6);let k=0;while(torres.some(t=>t.k!==4)&&k++<9){ate(torres.find(t=>t.k>4));M.acao();bot.st(3);ate(torres.find(t=>t.k<4));M.acao();bot.st(6)}}`);

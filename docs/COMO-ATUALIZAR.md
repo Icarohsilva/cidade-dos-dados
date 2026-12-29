@@ -60,6 +60,14 @@ As falas são áudios gravados (Kokoro, voz Dora), em `site/voz/`, uma frase por
 - O jogo é instalável e abre sem internet (`site/sw.js`). Página e código vêm da rede primeiro, então publicar basta. Bibliotecas ficam em `site/lib/` (three e sql.js, MIT; Baloo 2, OFL).
 
 Peças do laboratório (`lab.w`): `regua`, `filtro`, `juncao`, `pilha`, `urna` (chance), `grade` (condicional), `portoes` (em sequência) e `logica` (vira P e Q).
+## Conta e ranking
+
+- Login e ranking usam o Supabase, projeto `imagem-acao-online`, **dividido com outros jogos do Icaro**. Só mexa no esquema `cidade`, nas funções `public.cdd_*` e na função `cidade-entrar`. O resto não é deste jogo.
+- `servidor/banco.sql` e `servidor/entrar/index.ts` são a cópia do que está no ar. Mudou lá, mude aqui.
+- `site/js/conta.js`: sem conta, vale a chave `cidade-dos-dados-v1` no navegador; com conta, `cidade-dos-dados-v1:<id>` mais a cópia na nuvem. As duas se juntam com `M.junta`: campo novo no progresso precisa entrar nela.
+- A chave `sb_publishable_` é pública. A chave de serviço nunca entra no repositório.
+- Ranking: os pontos saem do diário (`save.d`), calculados no banco, em `cdd_ranking`.
+- `testes/conta.mjs` usa um servidor de mentira. Nunca teste no banco real com dados inventados.
 
 ## Nunca
 

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "teste": "node testes/questoes.mjs && node testes/robo.mjs && node testes/celular.mjs",
+    "teste": "node testes/questoes.mjs && node testes/robo.mjs && node testes/celular.mjs && node testes/conta.mjs",
     "questoes": "node testes/questoes.mjs",
     "jogar": "node testes/servidor.mjs"
   },

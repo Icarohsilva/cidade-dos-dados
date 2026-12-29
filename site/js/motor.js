@@ -157,7 +157,9 @@ function camera(dt){let al,po;if(volta){yaw*=Math.exp(-dt*9);inc*=Math.exp(-dt*9
 M.nitidez=v=>{dens=v;rend.setPixelRatio(v);tam();lento=-1e9};
 M.camJa=()=>{const p=P.pos;cp.set(p.x,p.y+cf.h,p.z+cf.d);ca.set(p.x,p.y+cf.alvoY,p.z-cf.frente);yaw=inc=0};
 /* ---------- salvar: navegador, e banco do artifact quando existir ---------- */
-const CH='cidade-dos-dados-v1';let db=null;M.save={v:1,fase:0,q:{},ts:0};M.onSave=()=>{};
+// com login (conta.js), cada conta tem a própria chave neste aparelho; sem login, vale a chave de sempre
+M.CHAVE='cidade-dos-dados-v1';M.conta=null;try{const c=JSON.parse(localStorage.getItem('cidade-conta'));if(/^[0-9a-f-]{36}$/.test(c?.id))M.conta=c}catch(e){}
+const CH=M.CHAVE+(M.conta?':'+M.conta.id:'');let db=null;M.save={v:1,fase:0,q:{},ts:0};M.onSave=()=>{};
 try{const s=JSON.parse(localStorage.getItem(CH));if(s?.v===1)M.save=s}catch(e){}
 M.salva=()=>{M.save.ts=Date.now();try{localStorage.setItem(CH,JSON.stringify(M.save))}catch(e){}if(db)db.doc('progresso/jogo').set(JSON.parse(JSON.stringify(M.save))).catch(()=>{});M.onSave()};
 // junta o que está na nuvem com o que está neste navegador, sem nunca perder progresso ("z" = data do último "começar do zero")
