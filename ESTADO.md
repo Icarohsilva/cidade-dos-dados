@@ -13,6 +13,8 @@ Evolução pedida pelo Icaro em 29/12 (auditoria e jogo mais adaptativo). Cada p
 - [ ] 5. Escada de leitura até o padrão FGV
 - [ ] 6. Testes, progresso antigo, documentação e publicação verde
 
+**Outra conversa, em paralelo (29/12, 15h): celular e PWA.** Mexe em arquivos novos (`site/css/celular.css`, `site/js/celular.js`, `site/sw.js`, `site/app.webmanifest`, `site/lib/`) e em poucas linhas de `motor.js` (câmera) e do `<head>`. Não faça ajuste de celular nem de câmera na obra do ensino.
+
 **Atenção, a voz mudou em 29/12:** as falas agora são áudios gravados, e `motor.js`, `arena.js`, `robo.mjs` e `index.html` mudaram. Dê `git pull` antes de seguir. Fala nova funciona sem áudio (sai na voz do navegador) e pode ser gravada depois: veja "Voz do Bip" em `docs/COMO-ATUALIZAR.md`.
 
 ## Próximo passo
