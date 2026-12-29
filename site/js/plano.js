@@ -2,9 +2,9 @@
 window.PROVA='2027-04-11';window.INICIO='2026-12-29';window.META_DIA=120;
 window.DISCS=[['G1','Português',10],['G2','Inglês',8],['G3','Lógica',6],['G4','Legislação e Ética',6],['E1','Dados e SQL',10],['E2','Programação',6],['E3','Engenharia de dados',8],['E4','Estatística',10],['E5','BI e visualização',6],['E6','ML e IA',8],['E7','Governança e LGPD',6],['E8','Decisão e setor público',6]];
 // semana em que cada disciplina começa no jogo
-window.COMECA={G1:1,G2:1,G3:3,G4:2,E1:1,E2:6,E3:7,E4:3,E5:5,E6:8,E7:10,E8:11};
+window.COMECA={G1:1,G2:1,G3:3,G4:2,E1:1,E2:6,E3:7,E4:1,E5:5,E6:8,E7:10,E8:11};
 // fases que existem de verdade no jogo. Ao criar uma fase, acrescente uma linha aqui.
-window.FASES=[{id:'e1-sql',disc:'E1',nome:'SQL básico',poderes:3,arq:'js/fase-e1-sql.js'}];
+window.FASES=[{id:'e1-sql',disc:'E1',nome:'SQL básico',poderes:3,arq:'js/fase-e1-sql.js'},{id:'e4-media',disc:'E4',nome:'Média, mediana e desvio',poderes:3,arq:'js/fase-e4-media.js'}];
 window.SEMANAS=[
 ['2026-12-28','SQL básico, começo de português e inglês','Montar o projeto'],
 ['2027-01-04','SQL avançado, modelagem, DW e NoSQL. Lei 8.112','Inscrição abre em 04/01, às 16h'],

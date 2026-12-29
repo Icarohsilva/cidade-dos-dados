@@ -1,0 +1,38 @@
+// LABORATÓRIO: quatro peças que eu mexo e vejo a consequência na hora. Usadas pelo professor e pela bancada.
+// M.lab(lugar,{w:'regua'|'filtro'|'juncao'|'pilha',...dados},aoMudar) devolve {estado()}
+(()=>{
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},NS='http://www.w3.org/2000/svg',sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const bt=(t,f)=>{const b=el('button','',t);b.type='button';b.onclick=f;return b};
+/* contas, usadas também pelo treino e pela fase */
+const E=M.est={soma:v=>v.reduce((a,b)=>a+b,0),media:v=>E.soma(v)/v.length,ord:v=>v.slice().sort((a,b)=>a-b),mediana:v=>{const s=E.ord(v),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2},
+ modas:v=>{const c={};v.forEach(x=>c[x]=(c[x]||0)+1);const m=Math.max(...Object.values(c));return m<2?[]:Object.keys(c).filter(k=>c[k]===m).map(Number)},variancia:v=>{const m=E.media(v);return E.soma(v.map(x=>(x-m)**2))/v.length},dp:v=>Math.sqrt(E.variancia(v))};
+M.num=n=>String(Math.round(n*100)/100).replace('.',',');
+const COR={media:'#2f7df0',mediana:'#d6336c',moda:'#1f9d57',dp:'#8a5cf0'};
+const TIPOS={
+/* régua: arrasto os blocos; a média é o apoio que equilibra, a mediana é o do meio, a faixa é o desvio */
+regua(h,d,muda){let v=d.v.slice();const mx=d.max||20,mostra=d.mostra||['media','mediana'],svg=sv('svg',{viewBox:'0 0 900 270',role:'group','aria-label':'Régua de valores. Arraste os blocos ou use as setas.'}),n=el('div','lnum'),b=el('div','lbt'),X=x=>50+x/mx*800;h.append(svg,n,b);let mexeu=new Set(),pega=null;
+ const pinta=foco=>{svg.replaceChildren();const m=E.media(v),md=E.mediana(v),mo=E.modas(v),s=E.dp(v);if(mostra.includes('dp'))svg.append(sv('rect',{x:X(Math.max(0,m-s)),y:40,width:Math.max(3,X(Math.min(mx,m+s))-X(Math.max(0,m-s))),height:150,rx:12,fill:'#8a5cf0',opacity:.2}));
+  svg.append(sv('rect',{x:40,y:190,width:820,height:8,rx:4,fill:'#1b1430'}));const passo=mx<=20?2:mx<=50?5:10;for(let i=0;i<=mx;i+=passo)svg.append(sv('text',{x:X(i),y:262,'text-anchor':'middle','font-size':17,fill:'#5b4fa8'},i));
+  if(mostra.includes('media'))svg.append(sv('path',{d:`M${X(m)} 199 l20 32 h-40 z`,fill:COR.media}));if(mostra.includes('mediana'))svg.append(sv('path',{d:`M${X(md)} 26 l-15 -22 h30 z`,fill:COR.mediana}),sv('line',{x1:X(md),x2:X(md),y1:26,y2:190,stroke:COR.mediana,'stroke-width':3,'stroke-dasharray':'7 6'}));
+  const alt={};v.forEach((x,i)=>{alt[x]=(alt[x]||0)+1;const g=sv('g',{class:'no',tabindex:0,role:'slider','aria-label':'Bloco '+(i+1),'aria-valuenow':x,'aria-valuemin':0,'aria-valuemax':mx}),y=190-alt[x]*36,r=mo.includes(x)&&mostra.includes('moda');g.append(sv('rect',{x:X(x)-17,y,width:34,height:33,rx:7,fill:r?COR.moda:'#ff9a4d',stroke:'#1b1430','stroke-width':2.5}),sv('text',{x:X(x),y:y+23,'text-anchor':'middle','font-size':17,fill:'#1b1430'},x));
+   if(!d.fixo){g.onpointerdown=e=>{pega=i;svg.setPointerCapture(e.pointerId);e.preventDefault()};g.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();e.stopPropagation();poe(i,v[i]+k,true)}}svg.append(g);if(foco===i)g.focus()});
+  n.replaceChildren(...mostra.map(k=>{const t={media:`Média ${M.num(m)}`,mediana:`Mediana ${M.num(md)}`,moda:mo.length?`Moda ${mo.join(' e ')}`:'Sem moda',dp:`Desvio padrão ${M.num(s)}`}[k],q=el('span','',t);q.style.background=COR[k]+'33';return q}));muda?.()};
+ const poe=(i,x,f)=>{x=Math.max(0,Math.min(mx,Math.round(x)));if(x===v[i])return;v[i]=x;mexeu.add(i);M.som('tic');pinta(f?i:null)};
+ svg.onpointermove=e=>{if(pega==null)return;const r=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(r);poe(pega,(p.x-50)/800*mx)};svg.onpointerup=svg.onpointercancel=()=>pega=null;
+ if(d.botoes)b.append(...d.botoes.map(([t,f])=>bt(t,()=>{v=f(v).map(x=>Math.max(0,Math.min(mx,x)));mexeu.add(t);M.som('bloco');pinta()})));if(!d.fixo)b.append(bt('Voltar ao começo',()=>{v=d.v.slice();pinta()}));pinta();return{estado:()=>({v,ini:d.v,mexeu,media:E.media(v),mediana:E.mediana(v),modas:E.modas(v),dp:E.dp(v)})}},
+/* filtro: ligo as regras e troco E por OU; os cartões que passam sobem */
+filtro(h,d,muda){let op=d.op||'AND',on=d.on||d.regras.map(()=>true),usou=new Set([op]);const b=el('div','lbt'),c=el('div','lcards'),r=el('div','lnum');h.append(b,c,r);
+ const passa=x=>{const l=d.regras.filter((_,i)=>on[i]);return!l.length||(op==='AND'?l.every(k=>k[1](x)):l.some(k=>k[1](x)))};
+ const pinta=()=>{b.replaceChildren(...d.regras.flatMap((k,i)=>{const q=bt(k[0],()=>{on[i]=!on[i];M.som('tic');pinta()});q.setAttribute('aria-pressed',on[i]);if(!i||d.regras.length<2)return[q];const o=bt(op==='AND'?'AND (as duas)':'OR (basta uma)',()=>{op=op==='AND'?'OR':'AND';usou.add(op);M.som('alavanca');pinta()});return[o,q]}));c.replaceChildren(...d.rows.map(x=>{const e=el('div',passa(x)?'fica':'sai');x.forEach((k,i)=>e.append(el(i?'span':'b','',k)));return e}));r.replaceChildren(el('span','',`Passam: ${d.rows.filter(passa).length}`));muda?.()};
+ on=on.slice();pinta();return{estado:()=>({op,on,usou,n:d.rows.filter(passa).length})}},
+/* junção: ligo INNER ou LEFT e vejo quem some e quem vira NULL */
+juncao(h,d,muda){let tipo=d.tipo||'INNER',usou=new Set([tipo]),tirou=0,dir=d.d.slice();const b=el('div','lbt'),g=el('div','ljun');h.append(b,g);
+ const pinta=()=>{b.replaceChildren(...['INNER','LEFT'].map(t=>{const q=bt(t+' JOIN',()=>{tipo=t;usou.add(t);M.som('alavanca');pinta()});q.setAttribute('aria-pressed',tipo===t);return q}));if(!d.fixo)b.append(bt('Apagar uma linha da direita',()=>{if(dir.length){dir.pop();tirou++;M.som('tic');pinta()}}),bt('Repetir a primeira linha da direita',()=>{if(dir.length<7&&dir.length){dir.unshift([dir[0][0],dir[0][1]]);tirou++;M.som('bloco');pinta()}}));
+  const res=d.e.flatMap(e=>{const p=dir.filter(x=>x[0]===e[0]);return p.length?p.map(x=>[e[1],x[1]]):tipo==='LEFT'?[[e[1],'NULL']]:[]}),lado=el('div'),t=(n,l,f)=>{const w=el('div','lcards');w.style.marginBottom='10px';lado.append(el('b','bn',n));l.forEach(x=>{const q=el('div',f(x)?'fica':'sai');q.append(el('b','',x[0]),el('span','',x[1]));w.append(q)});lado.append(w)};t(d.ne,d.e,e=>tipo==='LEFT'||dir.some(x=>x[0]===e[0]));t(d.nd,dir,x=>d.e.some(e=>e[0]===x[0]));
+  const out=el('div'),tb=el('table');res.forEach(r=>{const l=el('tr','cai');r.forEach(k=>l.append(el('td',k==='NULL'?'nulo':'',k)));tb.append(l)});out.append(el('b','bn',`Resultado: ${res.length} linhas`),tb);g.replaceChildren(lado,out);n=res.length;muda?.()};let n=0;pinta();return{estado:()=>({tipo,usou,n,mexeu:tirou})}},
+/* pilha: junto iguais, conto, e ponho em ordem */
+pilha(h,d,muda){let junto=!!d.junto,ord='',usou=new Set();const b=el('div','lbt'),p=el('div','lpil');h.append(b,p);const cs=['#ff8a7a','#7cb8ff','#6fdc9a','#ffd76a','#c7a6ff'],nomes=[...new Set(d.itens)],cor=x=>cs[nomes.indexOf(x)%5];
+ const pinta=()=>{b.replaceChildren(...[['Juntar iguais',()=>junto=!junto,junto],['ASC',()=>{ord='ASC';junto=true},ord==='ASC'],['DESC',()=>{ord='DESC';junto=true},ord==='DESC']].map(([t,f,on])=>{const q=bt(t,()=>{f();usou.add(t);M.som('bloco');pinta()});q.setAttribute('aria-pressed',on);return q}));
+  let l=junto?nomes.map(x=>[x,d.itens.filter(k=>k===x).length]):d.itens.map(x=>[x,1]);if(junto&&ord)l.sort((a,b)=>ord==='ASC'?a[1]-b[1]:b[1]-a[1]);p.replaceChildren(...l.map(([x,k])=>{const c=el('div');if(junto)c.append(el('span','',k));for(let i=0;i<k;i++){const q=el('i','');q.style.background=cor(x);c.append(q)}c.append(el('span','',x));return c}),el('b','',`${l.length} linhas`));muda?.()};pinta();return{estado:()=>({junto,ord,usou})}}};
+M.lab=(h,d,muda)=>{const c=el('div','lab');h.append(c);return TIPOS[d.w](c,d,muda)};
+})();

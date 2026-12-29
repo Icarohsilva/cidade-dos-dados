@@ -3,6 +3,7 @@ import fs from 'node:fs';import vm from 'node:vm';import{createRequire}from'node
 const require=createRequire(import.meta.url),SQL=await require('sql.js')(),html=fs.readFileSync('site/index.html','utf8'),w={};w.window=w;vm.createContext(w);
 for(const f of['js/plano.js',...[...html.matchAll(/src="(js\/questoes-[^"?]+)/g)].map(m=>m[1])])vm.runInContext(fs.readFileSync('site/'+f,'utf8'),w,{filename:f});
 const erros=[],erro=(q,t)=>erros.push(`${q?.id||'geral'}: ${t}`),ids=new Set(),letras=[0,0,0,0,0];
+const soma=v=>v.reduce((a,b)=>a+b,0),EST={media:v=>soma(v)/v.length,mediana:v=>{const s=[...v].sort((a,b)=>a-b),m=s.length/2|0;return s.length%2?s[m]:(s[m-1]+s[m])/2},moda:v=>[...new Set(v)].sort((a,b)=>v.filter(x=>x===b).length-v.filter(x=>x===a).length)[0],dp:v=>{const m=soma(v)/v.length;return Math.sqrt(soma(v.map(x=>(x-m)*(x-m)))/v.length)},num:n=>String(Math.round(n*100)/100).replace('.',','),mil:n=>String(Math.round(n)).replace(/(\d)(?=(\d{3})+$)/g,'$1.'),perto:(a,b)=>Math.abs(a-b)<1e-9};
 const d=new SQL.Database();for(const[n,t]of Object.entries(w.TABELAS)){d.run(`CREATE TABLE ${n}(${t.cols.map((c,i)=>c+(typeof t.rows[0][i]==='number'?' INTEGER':' TEXT')).join(',')})`);for(const r of t.rows)d.run(`INSERT INTO ${n} VALUES(${r.map(()=>'?').join(',')})`,r);for(const r of t.rows)if(r.length!==t.cols.length)erro(null,`linha torta na tabela ${n}`)}
 const roda=s=>d.exec(s)[0]?.values||[];
 for(const q of w.QUESTOES){
@@ -10,7 +11,13 @@ for(const q of w.QUESTOES){
  if(!q.tema||!q.p||!q.fase)erro(q,'falta tema, pergunta ou fase');if(!w.FASES.some(f=>f.id===q.fase))erro(q,`fase ${q.fase} não está em FASES`);
  if(q.alt?.length!==5||new Set(q.alt).size!==5)erro(q,'precisa de 5 alternativas diferentes');if(q.porque?.length!==5||q.porque.some(x=>!x))erro(q,'precisa de 5 explicações');if(!(q.c>=0&&q.c<5))erro(q,'letra certa inválida');letras[q.c]++;
  for(const t of q.tab||[])if(!w.TABELAS[t])erro(q,`tabela ${t} não existe`);
- try{if(q.sql&&String(roda(q.sql)[0]?.[0])!==String(q.espera))erro(q,`SQL deu ${roda(q.sql)[0]?.[0]}, esperava ${q.espera}`);
+ /* estatística: calcula a certa, ou confere frase por frase se é verdadeira ou falsa */
+ try{const X={...EST,...(q.vars||{})},f=e=>new Function(...Object.keys(X),'return '+e)(...Object.values(X)),inv=/INCORRETA|EXCETO/.test(q.p);
+  if(q.calc){const r=f(q.calc),t=typeof r==='string'?r:EST.num(r);if(t.replace(/,0$/,'')!==q.alt[q.c].replace(/,0$/,''))erro(q,`a conta dá ${t}, o gabarito diz ${q.alt[q.c]}`)}
+  const vf=q.vf?q.vf.map(e=>!!f(e)):q.vfsql?q.vfsql.map(s=>!!roda(s)[0]?.[0]):null;if(vf&&(vf.length!==5||vf.some((x,i)=>x!==(inv?i!==q.c:i===q.c))))erro(q,'verdadeiro ou falso não bate: '+vf);
+  if(q.filtros){const l=q.alt.map(a=>roda(`SELECT nome FROM ${q.filtros} WHERE ${a}`).join(','));if(l.some((x,i)=>(x===q.espera)!==(i===q.c)))erro(q,'filtros: '+l.join(' | '))}
+  if(q.nv>=3&&!q.ctx)erro(q,'degrau 3 ou mais precisa de texto (ctx)');if(q.fase!=='e1-sql'&&!q.calc&&!q.vf)erro(q,'sem conferência automática (calc ou vf)');
+  if(q.sql&&String(roda(q.sql)[0]?.[0])!==String(q.espera))erro(q,`SQL deu ${roda(q.sql)[0]?.[0]}, esperava ${q.espera}`);
   if(q.codigo&&/^\s*SELECT/i.test(q.codigo)){const l=roda(q.codigo);if(q.fixa&&String(l.length)!==q.alt[q.c])erro(q,`a consulta devolve ${l.length} linhas, o gabarito diz ${q.alt[q.c]}`)}}catch(e){erro(q,'SQL não roda: '+e.message)}
 }
 for(const f of w.FASES){const n=w.QUESTOES.filter(q=>q.fase===f.id).length;if(n<7)erro(null,`a fase ${f.id} tem ${n} questões; o chefe precisa de 7`);if(!fs.existsSync('site/'+f.arq))erro(null,`não achei ${f.arq}`)}

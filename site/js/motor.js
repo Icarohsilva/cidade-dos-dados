@@ -80,14 +80,14 @@ const ruins=new Set(),nota=v=>{const n=v.name;return(/natural|neural|online/i.te
 M.escolheVoz=l=>l.filter(v=>/^pt[-_]BR/i.test(v.lang)&&!ruins.has(v.name)).sort((a,b)=>nota(b)-nota(a))[0]||null;
 try{speechSynthesis.getVoices()}catch(e){}
 let falas=[];function navegador(s,acaba,eu){speechSynthesis.cancel();const v=M.escolheVoz(speechSynthesis.getVoices()),ps=s.split(/(?<=[.!?;:])\s+/).filter(p=>p.trim());if(!ps.length)ps.push(s);
- falas=ps.map((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=1.05;if(v)u.voice=v;if(i===ps.length-1)u.onend=acaba;
+ falas=ps.map((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=1.05*(M.vel?.()||1);if(v)u.voice=v;if(i===ps.length-1)u.onend=acaba;
   u.onerror=e=>{if(eu!==vez||!v||ruins.has(v.name)||!/network|synthesis|unavailable/.test(e.error))return;ruins.add(v.name);navegador(ps.slice(i).join(' '),acaba,eu)};return u});falas.forEach(u=>speechSynthesis.speak(u))}
 let vez=0;function diz(t,fim){const eu=++vez,acaba=()=>{if(eu===vez)fim?.()};if(!vozOn)return false;const s=t.replace(/<[^>]+>/g,'').replace(/=/g,' igual a ').replace(/\bNULL\b/g,'nâl').replace(/\bBH\b/g,'Bê Agá').replace(/\bSP\b/g,'São Paulo').replace(/\bAND\b/g,'énd').replace(/\bOR\b/g,'ór').replace(/\bWHERE\b/g,'uér').replace(/\bJOIN\b/g,'djóin').replace(/\bINNER\b/g,'íner').replace(/\bLEFT\b/g,'léft').replace(/\bGROUP BY\b/g,'grúp bai').replace(/\bORDER BY\b/g,'órder bai').replace(/\bCOUNT\b/g,'cáunt').replace(/\bASC\b/g,'asc').replace(/\bDESC\b/g,'desc').replace(/\bSQL\b/g,'ésse quê éle');
- if(tts){tts.speak(s,{language:'pt-BR',voice:'rounded',rate:1.12}).then(acaba,e=>{if(e?.code==='not_granted')tts=null});return true}
+ if(tts){tts.speak(s,{language:'pt-BR',voice:'rounded',rate:1.12*(M.vel?.()||1)}).then(acaba,e=>{if(e?.code==='not_granted')tts=null});return true}
  try{navegador(s,acaba,eu);return true}catch(e){}}
 M.calaVoz=()=>{vez++;try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
 M.fala=(...l)=>{fila=l.slice();prox()};
-function prox(){const t=fila.shift();if(t==null)return;ultima=t;$('fala').textContent=t;$('bip').hidden=false;falando=1.6+t.length*.062;const n=t;if(diz(t,()=>{if(ultima===n)falando=Math.min(falando,.45)}))falando=3.5+t.length*.1}
+function prox(){const t=fila.shift();if(t==null)return;ultima=t;$('fala').textContent=t;$('bip').hidden=false;falando=1.6+t.length*.062;const n=t;if(diz(t,()=>{if(ultima===n)falando=Math.min(falando,.45)}))falando=3.5+t.length*.1/Math.min(1,M.vel?.()||1)}
 M.calaFila=()=>{fila=[];falando=0;$('bip').hidden=true;M.calaVoz()};
 M.repete=()=>{if(M.lerPergunta)return M.lerPergunta();if(ultima){diz(ultima);$('bip').hidden=false;falando=3+ultima.length*.05}};M.diz=diz;
 M.alternaSom=()=>{mudo=!mudo;return!mudo};M.alternaVoz=()=>{vozOn=!vozOn;if(!vozOn)M.calaVoz();return vozOn};
@@ -104,7 +104,7 @@ const bip=M.bip=new T.Group();{bloco(bip,.6,.48,.5,0xf4f7ff,0,0,0,{liso:1});bloc
 /* ---------- controles ---------- */
 const tec=M.tec={};let yaw=0,arr=null;M.modo='menu';
 const mapa={KeyW:'f',ArrowUp:'f',KeyS:'t',ArrowDown:'t',KeyA:'e',ArrowLeft:'e',KeyD:'d',ArrowRight:'d'};
-addEventListener('keydown',e=>{if(M.bancada||M.aberto||e.target?.closest?.('textarea,input'))return;if(e.code==='KeyB'&&!e.repeat)M.teclaB?.();if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(mapa[e.code])tec[mapa[e.code]]=1;if(e.repeat)return;
+addEventListener('keydown',e=>{if(M.bancada||M.aberto||M.prof||e.target?.closest?.('textarea,input'))return;if(e.code==='KeyB'&&!e.repeat)M.teclaB?.();if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(mapa[e.code])tec[mapa[e.code]]=1;if(e.repeat)return;
  if(e.code==='Space')P.buf=.14;if(e.code==='KeyE'||e.code==='Enter'){if(M.modo!=='menu'&&!(e.code==='Enter'&&document.activeElement?.tagName==='BUTTON')){e.preventDefault();M.acao()}}if(e.code==='KeyR')M.repete()});
 addEventListener('keyup',e=>{if(mapa[e.code])tec[mapa[e.code]]=0});addEventListener('blur',()=>{for(const k in tec)tec[k]=0});
 const tela=$('tela');tela.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')arr=e.clientX});addEventListener('pointermove',e=>{if(arr!=null){yaw=Math.max(-.9,Math.min(.9,yaw-(e.clientX-arr)*.005));arr=e.clientX}});addEventListener('pointerup',()=>arr=null);
@@ -142,7 +142,7 @@ M.prog=(id=window.FASE?.id,n)=>{const s=M.save;if(n!=null){if(id==='e1-sql')s.fa
 M.hojeDado=()=>{const d=M.save.d=M.save.d||{},k=M.dia();return d[k]=d[k]||{s:0,f:0,tot:0,ok:0,m:{}}};M.contaDia=ok=>{const d=M.hojeDado();d.tot++;if(ok)d.ok++};
 let mexeu=Date.now(),acum=0;for(const e of['keydown','pointerdown','pointermove'])addEventListener(e,()=>mexeu=Date.now(),{passive:true});
 setInterval(()=>{if(document.visibilityState!=='visible'||Date.now()-mexeu>75e3||!M.dia||M.semRelogio?.())return;M.hojeDado().s+=5;acum+=5;if(acum>=60){acum=0;M.salva()}},5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&acum){acum=0;M.salva()}});
-M.junta=x=>{const s=M.save;if(!x||x.v!==1)return;x=JSON.parse(JSON.stringify(x));if((x.z||0)>(s.z||0)){M.save=x;return}if((x.ts||0)<=(s.z||0))return;s.fase=Math.max(s.fase,x.fase||0);for(const k in x.q||{})if(!s.q[k]||(x.q[k].tot||0)>(s.q[k].tot||0))s.q[k]=x.q[k];for(const c of['f','tr','d','un'])if(x[c]){s[c]=s[c]||{};for(const k in x[c]){const a=s[c][k],b=x[c][k],p=v=>v==null?-1:typeof v==='object'?(v.s||0)/60+(v.f||0)+(v.tot||0):+v;if(p(b)>p(a))s[c][k]=c==='d'&&a?{...b,m:{...a.m,...b.m}}:b}}for(const c of['hat'])if(s[c]==null&&x[c]!=null)s[c]=x[c]};
+M.junta=x=>{const s=M.save;if(!x||x.v!==1)return;x=JSON.parse(JSON.stringify(x));if((x.z||0)>(s.z||0)){M.save=x;return}if((x.ts||0)<=(s.z||0))return;s.fase=Math.max(s.fase,x.fase||0);for(const k in x.q||{})if(!s.q[k]||(x.q[k].tot||0)>(s.q[k].tot||0))s.q[k]=x.q[k];for(const c of['f','tr','d','un','dm'])if(x[c]){s[c]=s[c]||{};for(const k in x[c]){const a=s[c][k],b=x[c][k],p=v=>v==null?-1:typeof v==='object'?(v.s||0)/60+(v.f||0)+(v.tot||0):+v;if(p(b)>p(a))s[c][k]=c==='d'&&a?{...b,m:{...a.m,...b.m}}:b}}if(x.lei&&(x.lei.n||1)>(s.lei?.n||0))s.lei=x.lei;for(const c of['hat','cfg'])if(s[c]==null&&x[c]!=null)s[c]=x[c]};
 (async()=>{try{const d=await window.claude?.use?.('db');if(!d)return;const s=await d.doc('progresso/jogo').get();if(s.exists)M.junta(s.data());db=d;if(s.exists||M.save.ts)M.salva()}catch(e){}})();
 /* ---------- laço ---------- */
 M.quadro=()=>{};M.acao=()=>{};let ant=0,tt=0,lento=0;

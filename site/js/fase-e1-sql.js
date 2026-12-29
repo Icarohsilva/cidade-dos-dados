@@ -1,5 +1,5 @@
 // FASE E1: SQL básico. Cada comando é uma AÇÃO: pegar (WHERE), ligar (JOIN), empilhar (GROUP BY), ordenar (ORDER BY).
-window.FASE={id:'e1-sql',poderes:['WHERE','JOIN','GROUP BY'],fim:'Você já usa WHERE, JOIN, GROUP BY e ORDER BY.'};
+window.FASE={id:'e1-sql',poderes:['WHERE','JOIN','GROUP BY'],temas:['WHERE','JOIN','GROUP BY'],fim:'Você já usa WHERE, JOIN, GROUP BY e ORDER BY.'};
 (()=>{
 const T=window.THREE,{$,P,cena,bloco,solido,ilha,placa,cubo,mat,rnd,sql,acende,resultado,poeLinha,carta,andar,ganha,pinta,entraArena,plats}=M,V=(x,y,z)=>new T.Vector3(x,y,z);
 const COR={BH:[0x2f7df0,'#2f7df0'],SP:[0xf0573f,'#f0573f'],RJ:[0x27a866,'#27a866']};

@@ -56,5 +56,22 @@ window.QUESTOES=(window.QUESTOES||[]).concat([
 {id:'E1.08b-104',tema:'Tudo junto',tab:[],codigo:'',
  p:'Sobre SQL, assinale a opção INCORRETA.',alt:['WHERE filtra linhas.','INNER JOIN mantém só os pares.','LEFT JOIN preenche com NULL quem não tem par.','GROUP BY junta linhas em grupos.','ORDER BY apaga linhas repetidas.'],c:4,
  porque:['Está correta: foi o que você fez no portão.','Está correta: sem par, sem bloco na ponte.','Está correta: foi o bloco fantasma.','Está correta: foram as suas torres.','ORDER BY só muda a ordem. Quem tira repetidas é o DISTINCT.'],
- sql:"SELECT CASE WHEN (SELECT COUNT(*) FROM (SELECT loja FROM vendas ORDER BY loja))=6 THEN 'ok' END",espera:'ok'}
-].map(q=>({fase:'e1-sql',...q})));
+ sql:"SELECT CASE WHEN (SELECT COUNT(*) FROM (SELECT loja FROM vendas ORDER BY loja))=6 THEN 'ok' END",espera:'ok'},
+{id:'E1.08a-104',tema:'WHERE',tab:['clientes'],codigo:'',nv:3,dif:2,par:'and-or',
+ ctx:'O setor de cadastro fará uma campanha por telefone. Ela vale para clientes que moram em São Paulo ou no Rio de Janeiro. Por regra interna, menores de 18 anos não podem ser chamados.',
+ p:'O filtro que atende à campanha é:',alt:["(cidade = 'SP' OR cidade = 'RJ') AND idade >= 18","cidade = 'SP' OR cidade = 'RJ' AND idade >= 18","cidade = 'SP' AND cidade = 'RJ' AND idade >= 18","cidade <> 'BH' OR idade >= 18","cidade = 'SP' OR idade >= 18"],c:0,
+ porque:['Os parênteses juntam as cidades primeiro. Voltam Duda e Elis.','Sem parênteses, o AND é feito antes do OR. O Beto, de 17 anos, passaria.','Ninguém mora em duas cidades ao mesmo tempo. Volta vazio.','Com OR, Ana e Fábio, de BH, entram pela idade.','Com OR, todo adulto entra, até quem é de BH.'],
+ filtros:'clientes',espera:'Duda,Elis',fonte:'https://www.sqlite.org/lang_expr.html'},
+{id:'E1.08c-106',tema:'JOIN',tab:['pacientes','consultas'],nv:4,dif:3,par:'inner-left',
+ codigo:'SELECT p.nome\nFROM pacientes p\nLEFT JOIN consultas c ON c.paciente_id = p.id\nWHERE c.paciente_id IS NULL',
+ ctx:'Um hospital mantém duas tabelas: uma com o cadastro dos pacientes e outra com as consultas realizadas. Durante uma auditoria, descobriu-se que há pacientes cadastrados que nunca foram atendidos. Também há uma consulta lançada para um código de paciente que não existe no cadastro. A equipe executou a consulta SQL apresentada para apoiar a investigação.',
+ p:'O resultado da consulta é formado por:',alt:['Caio, apenas','Caio e o paciente de código 9','Ana, Beto, Duda e Elis','todos os cinco pacientes','nenhuma linha'],c:0,
+ porque:['O LEFT guarda o Caio com NULL, e o WHERE deixa só quem ficou com NULL.','O 9 só existe em consultas, que está à direita. O LEFT não guarda a direita.','Esses são os que têm par. O WHERE tirou todos eles.','Seria sem o WHERE. O IS NULL filtra.','Seria com INNER JOIN, que nunca gera esse NULL.'],
+ sql:'SELECT group_concat(nome) FROM (SELECT p.nome FROM pacientes p LEFT JOIN consultas c ON c.paciente_id=p.id WHERE c.paciente_id IS NULL)',espera:'Caio',fonte:'https://www.sqlite.org/lang_select.html'},
+{id:'E1.08b-105',tema:'GROUP BY',tab:['vendas'],nv:5,dif:3,
+ codigo:'SELECT loja, COUNT(*), SUM(valor)\nFROM vendas\nGROUP BY loja\nORDER BY SUM(valor) DESC',
+ ctx:'Uma rede de lojas registrou suas vendas do dia, em milhares de reais, na tabela vendas. Para a reunião de resultados, um analista executou a consulta apresentada, que resume as vendas por loja. Em seguida, escreveu cinco observações sobre o resultado. Na revisão, a gerência percebeu que uma delas não condiz com os dados.',
+ p:'Sobre o resultado da consulta, assinale a afirmativa INCORRETA.',alt:['A consulta devolve três linhas.','A primeira linha é a da loja Leste.','A loja Sul aparece com três vendas.','A loja Norte ocupa a última linha.','A loja com mais vendas tem a maior soma.'],c:4,
+ porque:['É verdadeira: Sul, Norte e Leste.','É verdadeira: Leste soma 42, a maior.','É verdadeira: são três linhas do Sul.','É verdadeira: Norte soma 20, a menor.','É falsa: Sul tem mais vendas (3), mas soma 30. Leste soma 42 com 2.'],
+ vfsql:['SELECT COUNT(DISTINCT loja)=3 FROM vendas',"SELECT (SELECT loja FROM vendas GROUP BY loja ORDER BY SUM(valor) DESC LIMIT 1)='Leste'","SELECT COUNT(*)=3 FROM vendas WHERE loja='Sul'","SELECT (SELECT loja FROM vendas GROUP BY loja ORDER BY SUM(valor) LIMIT 1)='Norte'",'SELECT (SELECT loja FROM vendas GROUP BY loja ORDER BY COUNT(*) DESC LIMIT 1)=(SELECT loja FROM vendas GROUP BY loja ORDER BY SUM(valor) DESC LIMIT 1)'],fonte:'https://www.sqlite.org/lang_select.html'}
+].map(q=>({fase:'e1-sql',orig:'inédita',...(/^E1\.08c-10[1-4]$/.test(q.id)?{par:'inner-left'}:/^E1\.08a-10[12]$/.test(q.id)?{par:'and-or'}:{}),...q})));

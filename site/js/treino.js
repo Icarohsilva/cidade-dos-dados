@@ -2,7 +2,7 @@
 (()=>{
 const R=n=>Math.random()*n|0,um=l=>l[R(l.length)],emb=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=R(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
 const GENTE=['Ana','Beto','Caio','Duda','Elis','Fábio','Gabi','Hugo','Íris','João','Lia','Max'],UF=['MG','SP','RJ','BA','PR'];
-const nivel=t=>{const s=M.save.tr?.[t];return Math.min(3,((s?.ok||0)/8|0))};
+const nivel=t=>M.nivelTreino(t);
 /* 5 números diferentes, em ordem, com a certa dentro; explica os erros conhecidos */
 function numeros(certo,erros,porqueCerto){const pos=Math.min(R(5),certo),ks=[...new Set(erros.map(e=>e[0]).filter(v=>v>=0&&v!==certo))],lado=(l,n,d)=>{const s=new Set(l.slice(0,n));for(let k=1;s.size<n;k++)s.add(certo+d*k);return[...s]};
  // pos = quantas opções menores que a certa: a letra certa varia de A a E
@@ -25,6 +25,14 @@ function ordem(){const rows=lojas(),ct=[...new Set(rows.map(r=>r[0]))].map(x=>[x
  const erros=[...s.slice(1).reverse().map(x=>[x.join(', '),asc?'ASC começa no menor.':'DESC começa no maior.']),[`${s[0][0]}, ${soma}`,'Isso é a soma dos valores. COUNT conta linhas.'],[`${s[0][0]}, ${s[0][1]+4}`,'O nome está certo, a contagem não.'],['Nenhuma','A consulta devolve uma linha por tipo.']],u=[];for(const e of erros)if(u.length<4&&e[0]!==certo&&!u.some(x=>x[0]===e[0]))u.push(e);
  return base('ORDER BY',{tab:['operacoes'],dados:{operacoes:{cols:['tipo','valor'],rows}},codigo:`SELECT tipo, COUNT(*)\nFROM operacoes\nGROUP BY tipo\nORDER BY COUNT(*) ${asc?'ASC':'DESC'}`,p:'Qual linha aparece primeiro?',alt:[certo,...u.map(x=>x[0])],c:0,porque:[`${asc?'ASC: o menor':'DESC: o maior'} vem primeiro.`,...u.map(x=>x[1])],mao:{t:'grupo',tab:'operacoes',col:0,ord:asc?'ASC':'DESC'}})}
 // distritos novos podem acrescentar geradores: M.GERA['Nome do tema']=()=>questão
-M.GERA={WHERE:where,JOIN:join,'GROUP BY':grupo,'ORDER BY':ordem};
-M.geraTreino=(n,tema)=>{const t=Object.keys(M.GERA);return Array.from({length:n},(_,i)=>M.GERA[M.GERA[tema]?tema:t[(i+R(2))%t.length]]())};
+/* ---- estatística ---- */
+const E=M.est,lista=v=>v.map(M.num).join(', '),cta=(tema,k,v,p,x)=>base(tema,{tab:[],codigo:'',p:`Valores: ${lista(v)}. ${p}`,...x,mao:{t:'conta',k,v}}),int=(...l)=>l.filter(e=>Number.isInteger(e[0]));
+function media(){const n=4+nivel('Média');let v;do{v=Array.from({length:n},()=>1+R(12))}while(E.soma(v)%n||new Set(v).size<2);const m=E.media(v),s=E.soma(v);return cta('Média','media',v,'Qual é a média?',numeros(m,int([s,'Isso é a soma. Falta dividir pela quantidade.'],[Math.max(...v),'É o maior valor.'],[E.mediana(v),'É a mediana, o valor do meio.'],[s/(n-1),`Dividiu por ${n-1}. São ${n} valores.`]),`${s} ÷ ${n} = ${m}.`))}
+function mediana(){const k=nivel('Mediana'),n=k<0?3:k<2?5:7;let v;do{v=emb(Array.from({length:19},(_,i)=>i+1)).slice(0,n);if(k>0)v[R(n)]=40+R(50)}while(v[n>>1]===E.mediana(v)||new Set(v).size<n);const m=E.mediana(v);return cta('Mediana','mediana',v,'Qual é a mediana?',numeros(m,int([v[n>>1],'É o do meio sem ordenar. Primeiro ponha em ordem.'],[E.media(v),'Isso é a média.'],[Math.max(...v),'É o maior valor.']),`Em ordem: ${lista(E.ord(v))}. O do meio é ${m}.`))}
+function moda(){const n=4+Math.max(0,nivel('Moda')),r=emb(Array.from({length:12},(_,i)=>i+3)).slice(0,n),x=r[0],vz=2+R(2),v=emb([...r,...Array(vz-1).fill(x)]);return cta('Moda','moda',v,'Qual é a moda?',numeros(x,int([vz,`${x} aparece ${vz} vezes. A moda é o valor, não a contagem.`],[Math.max(...v),'É o maior valor, mas aparece menos.'],[E.mediana(v),'É a mediana.'],[E.media(v),'É a média.']),`O ${x} é o que mais se repete.`))}
+function desvio(){const k=nivel('Desvio padrão'),d=2+R(4),m=d+3+R(8),v=emb([m-d,m+d,m-d,m+d]);if(k>=2&&R(2)){const s=5+R(9);return base('Desvio padrão',{tab:[],codigo:'',p:`Valores: ${lista(v)}. O desvio padrão populacional é ${d}. Somando ${s} a todos, qual é o novo desvio padrão?`,...numeros(d,[[d+s,'Somar um número fixo não muda as distâncias.'],[s,'É só o que foi somado.'],[m+s,'É a nova média.'],[d*s,'Multiplicou. Aqui foi soma.']],'Todos andam juntos. A distância até a média é a mesma.'),mao:{t:'conta',k:'dp',v:v.map(x=>x+s)}})}
+ return cta('Desvio padrão','dp',v,'Qual é o desvio padrão populacional?',numeros(d,[[d*d,'Isso é a variância. Falta a raiz quadrada.'],[2*d,'É a distância entre o maior e o menor.'],[m,'É a média.'],[0,'Seria zero se todos fossem iguais.']],`Todos estão a ${d} da média, que é ${m}.`))}
+M.GERA={WHERE:where,JOIN:join,'GROUP BY':grupo,'ORDER BY':ordem,'Média':media,'Mediana':mediana,'Moda':moda,'Desvio padrão':desvio};
+/* treino misturado: só assunto que eu já vi, e metade das perguntas vai para os dois mais fracos */
+M.geraTreino=(n,tema)=>{if(M.GERA[tema])return Array.from({length:n},()=>M.GERA[tema]());let t=Object.keys(M.GERA).filter(M.temaLiberado);if(!t.length)t=['WHERE'];const f=t.slice().sort((a,b)=>(M.notaTema(a)??.5)-(M.notaTema(b)??.5)).slice(0,2);return emb(Array.from({length:n},(_,i)=>M.GERA[i%2?f[(i>>1)%f.length]:t[(i/2+R(t.length))%t.length|0]]()))};
 })();
