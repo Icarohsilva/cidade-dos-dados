@@ -13,6 +13,8 @@ Evolução pedida pelo Icaro em 29/12 (auditoria e jogo mais adaptativo). Cada p
 - [ ] 5. Escada de leitura até o padrão FGV
 - [ ] 6. Testes, progresso antigo, documentação e publicação verde
 
+**Atenção, a voz mudou em 29/12:** as falas agora são áudios gravados, e `motor.js`, `arena.js`, `robo.mjs` e `index.html` mudaram. Dê `git pull` antes de seguir. Fala nova funciona sem áudio (sai na voz do navegador) e pode ser gravada depois: veja "Voz do Bip" em `docs/COMO-ATUALIZAR.md`.
+
 ## Próximo passo
 
 Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe pacote em `pacotes/`.
