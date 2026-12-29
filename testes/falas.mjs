@@ -15,7 +15,7 @@ export function montadas(){const out=new Set(),p=(...l)=>l.forEach(x=>out.add(x)
  // questões e treino
  const ord=[0,1,2,3,4],expl=q=>{p(M.leQuestao(q,ord),'Isso! Quase. O certo: Como você usou a bancada, ela volta amanhã.');q.porque.forEach(x=>p(x))},tr=[];QUESTOES.forEach(expl);
  const s0=M.save.dm,SQL=['WHERE','JOIN','GROUP BY','ORDER BY'];/* conta sorteada tem combinação demais: a pergunta sai na voz do navegador, as explicações fixas ficam gravadas pelas questões */
- for(const n of[0,8,16,24])for(const t of SQL){M.save.dm={[t]:{tot:n,h:'SSSSSS',dias:[],sit:[],ts:1,j:{}}};for(let i=0;i<1500;i++){const q=M.geraTreino(1,t)[0];expl(q);if(i<400)tr.push(q)}}for(const t of SQL)for(let i=0;i<600;i++){const q=M.desafio(t,'demo');expl(q);tr.push(q)}M.save.dm=s0;
+ for(const n of[0,8,16,24])for(const t of SQL){M.save.dm={[t]:{tot:n,h:'SSSSSS',dias:[],sit:[],ts:1,j:{}}};for(let i=0;i<1500;i++){const q=M.geraTreino(1,t)[0];expl(q);if(i<400)tr.push(q)}}for(const t of SQL)for(let i=0;i<600;i++){const q=M.desafio(t,'demo');expl(q);tr.push(q)}M.save.dm=s0;for(let i=1;i<=120;i++)p(`${i*10}.`);
  // fim de rodada
  for(const n of[8,10])for(const i of N(0,n))p(M.leFim(`${i} de ${n}`,'O corte da prova real é metade.'));p('Perfeito! O próximo treino vem mais difícil.','Cada rodada é diferente. Bora mais uma?','Revisão feita!');FASES.length;if(window.FASE?.fim)p('Prédio pronto! '+FASE.fim);
  // bancada: frases de cada método, com os dados de cada questão
@@ -37,5 +37,5 @@ export function montadas(){const out=new Set(),p=(...l)=>l.forEach(x=>out.add(x)
 /* frases inteiras; as que combinam muitos dados são cortadas na vírgula, e o jogo junta de novo */
 export const corta=f=>/^\p{Lu}[\p{L}-]+, (\d|saldo|cidade|idade|uf)|^Caixa \d|^\d+ de \p{Lu}{2}, mais|sem par, com NULL\.$/u.test(f)?f.split(/(?<=,)\s+/):[f];
 export async function lista(){const srv=await sobe(8125),nav=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{const g=await nav.newPage();await g.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync('node_modules/three/build/three.min.js','utf8'),contentType:'text/javascript'}));await g.route('**/fonts.g*/**',r=>r.abort());await g.goto('http://localhost:8125/');await g.waitForFunction(()=>window.comecar);
- const txt=[...fixas(),...await g.evaluate(montadas)],fr=[...new Set((await g.evaluate(l=>l.flatMap(M.frases),txt)).flatMap(corta))].sort();return await g.evaluate(l=>l.map(x=>[M.chaveVoz(x),x]),fr)}finally{await nav.close();srv.close()}}
+ const crus=[...fixas(),...await g.evaluate(montadas)],txt=[...crus,...await g.evaluate(l=>l.map(M.toqueTexto),crus)],fr=[...new Set((await g.evaluate(l=>l.flatMap(M.frases),txt)).flatMap(corta))].sort();return await g.evaluate(l=>l.map(x=>[M.chaveVoz(x),x]),fr)}finally{await nav.close();srv.close()}}
 if(process.argv[1]===fileURLToPath(import.meta.url))console.log(JSON.stringify(await lista(),null,0));

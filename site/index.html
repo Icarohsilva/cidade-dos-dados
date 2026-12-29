@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Cidade dos Dados</title><link rel="icon" type="image/svg+xml" href="icone.svg">
 <meta name="claude:search" content="Jogo 3D de blocos em português, no navegador, em que o jogador corre, pula e carrega caixas para aprender SQL. Cada comando é uma ação: pegar linhas (WHERE), fazer pontes (JOIN), empilhar torres (GROUP BY e ORDER BY). Tem chefe com questões de múltipla escolha, revisão espaçada e prova da semana.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#1b1430"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cidade dos Dados"><link rel="apple-touch-icon" href="icones/apple.png">
+<link rel="preload" href="lib/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Baloo 2";src:url(lib/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
 <style>
 :root{color-scheme:light;--tinta:#1b1430;--sol:#ffe45c;--lar:#ff7a2f}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -80,7 +82,7 @@ button.bl:hover{background:#e2dbfa}.bl .foco{background:#fff3b8}.bl.agora{box-sh
 #pjeitos{display:flex;flex-wrap:wrap;gap:8px}#pjeitos button{background:#ece8ff;padding:0 16px;font-size:16px;font-weight:700}#pjeitos [aria-pressed=true]{background:var(--tinta);color:#fff}#pbot{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:-22px;background:#fff;padding:8px 0 14px;margin-bottom:-14px}#pbot button{font-size:19px;padding:8px 26px}#pbot .sec{background:#ece8ff;font-weight:700}#pbot :disabled{opacity:.45;cursor:default}
 .lab{display:grid;gap:10px;width:100%}.lab svg{width:100%;height:auto;max-height:32vh;touch-action:none;display:block;background:#f6f3ff;border-radius:18px}.lab svg text{font-family:inherit;font-weight:800;user-select:none}.lab .no{cursor:grab}.lab .no:focus-visible{outline:4px solid var(--lar)}.lnum{display:flex;flex-wrap:wrap;gap:8px}.lnum span{border-radius:12px;padding:4px 14px;font-size:20px;font-weight:800}
 .lbt{display:flex;flex-wrap:wrap;gap:8px}.lbt button{background:var(--sol);padding:4px 18px;font-weight:800}.lbt button[aria-pressed=true]{background:var(--tinta);color:#fff}.lcards{display:flex;flex-wrap:wrap;gap:10px}.lcards div{border-radius:16px;padding:10px 16px;background:#f1eefb;font-weight:800;font-size:19px;transition:.35s;display:grid}.lcards .fica{background:#c8f5d8;transform:translateY(-6px)}.lcards .sai{opacity:.35;transform:scale(.88)}
-.ljun{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.lpil{display:flex;gap:14px;align-items:flex-end;min-height:190px}.lpil>div{display:grid;gap:4px;text-align:center;font-weight:800;font-size:18px;min-width:84px}.lpil i{display:block;height:30px;border-radius:8px;animation:pula .3s;font-style:normal;font-size:15px;line-height:30px;color:#1b1430}
+.ljun{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.lpil{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;min-height:190px}.lpil>div{display:grid;gap:4px;text-align:center;font-weight:800;font-size:18px;min-width:66px}.lpil i{display:block;height:30px;border-radius:8px;animation:pula .3s;font-style:normal;font-size:15px;line-height:30px;color:#1b1430}
 #bnum{width:130px;min-height:48px;font:800 24px "Baloo 2",sans-serif;border:3px solid #cfc6f3;border-radius:14px;padding:0 12px}.nums{display:flex;flex-wrap:wrap;gap:10px}.nums button,.nums span{min-width:64px;min-height:56px;display:grid;place-items:center;background:#f1eefb;border-radius:14px;font-size:24px;font-weight:800;padding:0 12px}.nums .marca{background:#c8f5d8}
 </style>
 <section id="prof" role="dialog" aria-modal="true" aria-labelledby="ptit" hidden><div class="bcx"><div class="btopo"><h2 id="ptit"></h2><button id="pfec" type="button">Fechar (Esc)</button></div><div id="pjeitos" role="group" aria-label="Jeitos de explicar"></div><p id="pfala" role="status"></p><div id="plab"></div><div id="pbot"></div></div></section>
@@ -102,9 +104,10 @@ button.bl:hover{background:#e2dbfa}.bl .foco{background:#fff3b8}.bl.agora{box-sh
 #pcod{flex:1 1 240px;min-height:44px;font:600 16px ui-monospace,Consolas,monospace;border:2px solid #cfc6f3;border-radius:12px;padding:0 12px}
 </style>
 <section id="prog" role="dialog" aria-modal="true" aria-label="Meu progresso" hidden><div class="bcx"><div class="btopo"><div id="pabas"></div><button id="pfecha" type="button">Fechar (Esc)</button></div><div id="pcorpo"></div></div></section>
+<link rel="stylesheet" href="css/celular.css">
 <p id="falha" hidden style="position:fixed;inset:auto 16px 16px;background:#fff;border-radius:14px;padding:14px;z-index:9;margin:0">O mundo 3D não carregou. Recarregue a página ou abra em outro navegador com 3D (WebGL) ligado.</p>
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="lib/three.min.js"></script>
 <script src="js/hoje.js"></script><script src="js/plano.js"></script><script src="js/questoes-e1.js"></script><script src="js/questoes-e4.js"></script>
 <script src="voz/lista.js"></script><script src="js/motor.js"></script><script src="js/novidades.js"></script><script src="js/arena.js"></script><script src="js/dominio.js"></script><script src="js/laboratorio.js"></script><script src="js/bancada.js"></script><script src="js/treino.js"></script><script src="js/aulas.js"></script><script src="js/professor.js"></script><script src="js/progresso.js"></script>
-<script src="js/inicio.js"></script>
+<script src="js/celular.js"></script><script src="js/inicio.js"></script>
 </body></html>

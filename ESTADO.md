@@ -6,9 +6,7 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 Nada em andamento.
 
-**Outra conversa, em paralelo (29/12, 15h): celular e PWA.** Mexe em arquivos novos (`site/css/celular.css`, `site/js/celular.js`, `site/sw.js`, `site/app.webmanifest`, `site/lib/`) e em poucas linhas de `motor.js` (câmera) e do `<head>`. Não faça ajuste de celular nem de câmera na obra do ensino.
-
-**Atenção, a voz mudou em 29/12:** as falas agora são áudios gravados, e `motor.js`, `arena.js`, `robo.mjs` e `index.html` mudaram. Dê `git pull` antes de seguir. Fala nova funciona sem áudio (sai na voz do navegador) e pode ser gravada depois: veja "Voz do Bip" em `docs/COMO-ATUALIZAR.md`.
+**Avisos para o próximo:** fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
 ## Próximo passo
 
@@ -31,6 +29,7 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 ## Diário (os 10 últimos, o mais novo em cima)
 
 - 29/12: evolução do ensino. Certeza, dúvida ou chute; domínio por assunto; Bip explica de 5 jeitos (tecla N) e cria desafio novo; fase `e4-media`; escada de leitura; de 12 para 31 questões. Auditoria em `docs/auditoria.md`.
+- 29/12: celular refeito (em pé e deitado), câmera que gira 360 graus com dedo ou mouse, jogo instalável e que abre sem internet.
 - 29/12: voz do Bip gravada (Kokoro, Dora), igual em todo navegador, em `site/voz/`. Fala nova: ver "Voz do Bip" em `docs/COMO-ATUALIZAR.md`. Ícone do navegador em `site/icone.svg`.
 - 29/12: voz do Bip. No site, o jogo escolhe a melhor voz feminina pt-BR do navegador (`M.escolheVoz`). A mais natural é a Francisca, no Edge.
 - 29/12: jogo criado. Fase E1 SQL básico completa, progresso, testes e publicação automática.
