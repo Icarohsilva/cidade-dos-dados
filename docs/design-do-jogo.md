@@ -67,7 +67,8 @@ Eu abro o link, clico em Jogar e aprendo ali dentro. Considere que não sei nada
 2. **Confiança.** Em cada resposta eu marco "certeza", "dúvida" ou "chute".
 3. **Revisão espaçada (Leitner).** Item novo começa no nível 0. Os níveis 1 a 5 voltam em 1, 3, 7, 14 e 28 dias. Quem já está no 5 repete 28.
    - Acerto com certeza: sobe um nível.
-   - Acerto com dúvida ou chute: fica no mesmo nível (item novo vai para o 1).
+   - Acerto com dúvida ou chute: fica no mesmo nível (item novo vai para o 1). No chute, volta amanhã.
+   - Acerto antes do dia marcado: não sobe. Lembrar cedo demais não prova nada.
    - Erro: fica no nível 1, ou no 0 se for item novo, volta amanhã e reaparece na mesma sessão, depois de outros itens. Essa repetição não muda o nível.
    - Nenhuma revisão é marcada para depois de 10/04. De 01/04 a 10/04, distribua todos os itens fracos (nível até 3, ou último resultado com erro ou dúvida).
 4. **Ritmo.** Até 8 itens novos por dia, e no máximo 45 minutos de revisão. Se a fila passar disso, pause os novos e revise primeiro o que vale mais pontos. Nada de conteúdo novo depois de 14/03.
@@ -76,6 +77,10 @@ Eu abro o link, clico em Jogar e aprendo ali dentro. Considere que não sei nada
 7. **Ajuda que some.** Exemplo completo, depois com lacunas, depois sozinho.
 8. **Uma imagem por ideia,** com função. Sem enfeite que distraia e sem texto longo na tela.
 9. **Sem punição vazia.** Nada de vidas que travam o estudo nem ranking com outras pessoas. Eu disputo comigo.
+
+10. **Errou, muda o jeito.** O Bip escolhe entre ver acontecer, número pequeno, dia a dia, caso de trabalho e na mão. Eu faço a ação e respondo um desafio novo. O jeito que me fez acertar volta primeiro.
+11. **Dominado** é certeza sem ajuda em 4 dos 6 últimos, em 3 situações e 2 dias diferentes, sem erro com certeza recente. Terminar a fase não conta.
+12. **Leitura em 5 degraus.** Sobe com 4 acertos em 5. A partir do 3, primeiro eu acho a frase que diz o que a questão quer; essa ajuda some depois de 4 acertos seguidos.
 
 ## Medidas do personagem
 

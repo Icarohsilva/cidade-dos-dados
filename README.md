@@ -4,7 +4,7 @@ Jogo 3D de blocos, no navegador, para estudar para o concurso de Auditor do Banc
 
 **Jogar:** https://icarohsilva.github.io/cidade-dos-dados/
 
-- **Controles:** W A S D anda, espaço pula, E age, B abre a bancada, R repete a fala.
+- **Controles:** W A S D anda, espaço pula, E age, B abre a bancada, N explica de outro jeito, R repete a fala. Nas questões, 1, 2 e 3 dizem se foi certeza, dúvida ou chute.
 - **Rodar no computador:** `npm install` e `npm run jogar`.
 - **Testar:** `npx playwright install chromium` e `npm run teste`. Um robô joga a fase inteira.
 

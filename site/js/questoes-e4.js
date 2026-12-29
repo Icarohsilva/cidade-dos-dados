@@ -46,4 +46,4 @@ window.QUESTOES=(window.QUESTOES||[]).concat([
  p:'Sobre os valores finais, em segundos, assinale a alternativa correta.',alt:['O desvio padrão é de 0,02 segundo.','O desvio padrão é de 0,05 segundo.','A média é de 0,12 segundo.','A variância é de 0,4 segundo ao quadrado.','O desvio padrão é o mesmo de antes da conversão.'],c:0,
  porque:['Somar 30 não muda o desvio de 20. Dividir por 1.000 leva a 0,02.','Somou 30 ao desvio. O valor fixo não entra nele.','Faltou a correção: a média passou de 120 para 150, ou 0,15 segundo.','A variância se divide por 1.000 ao quadrado, não por 1.000.','A divisão encolhe as distâncias também.'],
  vf:['perto(dp(F),.02)','perto(dp(F),.05)','perto(media(F),.12)','perto(dp(F)**2,.4)','perto(dp(F),20)'],vars:{F:[.13,.17,.13,.17]}}
-].map(q=>({fase:'e4-media',tab:[],codigo:'',orig:'inédita',fonte:'https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm',...q})));
+].map(q=>({fase:'e4-media',tab:[],codigo:'',orig:'inédita',fonte:/^E4\.01b/.test(q.id)?'https://itl.nist.gov/div898/handbook/eda/section3/eda356.htm':'https://online.stat.psu.edu/stat500/book/export/html/483',...q})));

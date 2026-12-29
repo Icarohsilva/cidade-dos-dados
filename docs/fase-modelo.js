@@ -1,6 +1,6 @@
 // MODELO DE FASE. Copie para js/fase-<id>.js, troque o conteúdo e registre em js/plano.js (window.FASES).
 // Regras do mundo: comece perto de (0,0,4) e avance para z negativo, até z = -100. A arena já existe de z -107 a -138.
-window.FASE={id:'modelo',poderes:['ALAVANCA'],fim:'Você já sabe usar a alavanca.'};
+window.FASE={id:'modelo',poderes:['ALAVANCA'],temas:['Tema das questões do poder 1'],fim:'Você já sabe usar a alavanca.'};
 (()=>{
 const T=window.THREE,{$,P,cena,bloco,solido,ilha,placa,cubo,sql,acende,resultado,poeLinha,carta,andar,ganha,pinta,entraArena}=M;
 ilha(-7,7,-12,9,0);ilha(-8,8,-40,-19,0);[[-5,0,4],[5,0,-6]].forEach(a=>M.arvore(...a));

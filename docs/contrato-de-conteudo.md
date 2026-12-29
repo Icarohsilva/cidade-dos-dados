@@ -75,6 +75,7 @@ O jogo é 3D, de ação: https://icarohsilva.github.io/cidade-dos-dados/. O pers
 }
 ```
 
+- `nv` (opcional): degrau de leitura, de 1 a 5. Do 3 em diante, separe `ctx` (o caso) e `enunciado` (o comando). `par` (opcional): grupo de assuntos parecidos.
 - `dificuldade`: 1 (reconhecer), 2 (aplicar), 3 (combinar ideias).
 - `origem`: `inedita` ou `prova: nome, ano, questão N`.
 - `fonte`: página oficial, lei ou documentação, com link sempre que houver.
