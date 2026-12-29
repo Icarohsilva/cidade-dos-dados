@@ -4,7 +4,14 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Nada em andamento.
+Evolução pedida pelo Icaro em 29/12 (auditoria e jogo mais adaptativo). Cada passo pronto vai direto para a `main`.
+
+- [ ] 1. Auditoria em `docs/auditoria.md`
+- [ ] 2. Certeza, dúvida ou chute, tempo de resposta e domínio por assunto (`site/js/dominio.js`)
+- [ ] 3. Bip professor: "Explique de outro jeito" (`site/js/professor.js`)
+- [ ] 4. Fase nova de Estatística: média, mediana e desvio (`e4-media`)
+- [ ] 5. Escada de leitura até o padrão FGV
+- [ ] 6. Testes, progresso antigo, documentação e publicação verde
 
 ## Próximo passo
 
