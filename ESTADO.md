@@ -9,6 +9,12 @@ Login e ranking (29/12, 16h), no Supabase:
 - [ ] telas em `site/js/conta.js`, progresso por conta
 - [ ] testes, documentação e publicação
 
+Ensino, em paralelo (29/12, 16h). Arquivos novos, sem tocar em conta, login ou ranking:
+- [ ] fila de abril espalhada e textos dos degraus 3 a 5
+- [ ] fase `e4-prob`: probabilidade, condicional, eventos juntos
+- [ ] fase `g3-logica`: E e OU, se-então, negação
+- [ ] vozes, testes, documentação e publicação
+
 **Avisos para o próximo:** fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
 ## Próximo passo
