@@ -17,7 +17,7 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 1. Pacote S01: HAVING e DISTINCT (30/12), crase (31/12), inglês com ordens curtas (01/01).
 2. Mais lacunas, uma fase por vez: distribuições e inferência (E4.02 e E4.03), legislação (G4), machine learning (E6), engenharia (E3).
 3. Mais questões por assunto: são 72 (8 só para a prova de domingo), e boa parte tem texto médio ou longo (degraus 3 a 5).
-4. Cobertura: 4 dos 117 tópicos do edital começados, nenhum completo. Até 03/01 deviam ser 7 (faltam G1.14, G2 e mais um; veja a aba Edital). Prova do mês, com 45 questões e relógio. Primeira no fim de janeiro.
+4. Cobertura: 4 dos 117 tópicos do edital começados, nenhum completo. Até 03/01 deviam ser 7 (faltam G1.14 crase, G2.02 inglês e G3.12 estatística básica, que já é ensinada na fase `e4-media` mas não tem questão com esse ID). Prova do mês, com 45 questões e relógio. Primeira no fim de janeiro.
 5. Pacote S02, antes de 04/01.
 6. Depois: laboratórios de engenharia (E3), BI (E5) e ML (E6), nas semanas deles. Missão que mistura tudo só quando E3 e E5 existirem. Veja `docs/auditoria.md`.
 
