@@ -4,12 +4,9 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Prova de domingo (29/12, 17h):
-- [x] prova com afirmativas I/II/III, V/F, casos inéditos e relógio (`site/js/prova.js`, `frases.js`)
-- [x] cobertura do edital por tópico (`site/js/edital.js`, aba Edital)
-- [ ] vozes, testes e publicação
+Nada em andamento.
 
-**Avisos para o próximo:** fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
+**Avisos para o próximo:** todo tema novo precisa de frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
 ## Próximo passo
 
@@ -19,8 +16,8 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 
 1. Pacote S01: HAVING e DISTINCT (30/12), crase (31/12), inglês com ordens curtas (01/01).
 2. Mais lacunas, uma fase por vez: distribuições e inferência (E4.02 e E4.03), legislação (G4), machine learning (E6), engenharia (E3).
-3. Mais questões por assunto: são 64, e 29 têm texto médio ou longo (degraus 3 a 5).
-4. Prova do mês, com 45 questões e relógio. Primeira no fim de janeiro.
+3. Mais questões por assunto: são 72 (8 só para a prova de domingo), e boa parte tem texto médio ou longo (degraus 3 a 5).
+4. Cobertura: 4 dos 117 tópicos do edital começados, nenhum completo. Até 03/01 deviam ser 7 (faltam G1.14, G2 e mais um; veja a aba Edital). Prova do mês, com 45 questões e relógio. Primeira no fim de janeiro.
 5. Pacote S02, antes de 04/01.
 6. Depois: laboratórios de engenharia (E3), BI (E5) e ML (E6), nas semanas deles. Missão que mistura tudo só quando E3 e E5 existirem. Veja `docs/auditoria.md`.
 
@@ -30,6 +27,7 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 29/12: prova da semana no domingo (primeira em 03/01), com I/II/III, V ou F, casos guardados, contas novas e relógio de 200 segundos por questão. Aba Edital com os 117 tópicos. Sábado virou reforço dos erros.
 - 29/12: fases de Probabilidade (`e4-prob`) e Lógica (`g3-logica`), com 24 aulas, treino, tabela-verdade na bancada e peças prontas em `pecas.js`. De 31 para 64 questões.
 - 29/12: login (apelido e senha), progresso por conta e ranking da semana. Falta ligar o login do Google no painel do Supabase; o botão aparece sozinho. Ver "Conta e ranking" em `docs/COMO-ATUALIZAR.md`.
 - 29/12: evolução do ensino. Certeza, dúvida ou chute; domínio por assunto; Bip explica de 5 jeitos (tecla N) e cria desafio novo; fase `e4-media`; escada de leitura; de 12 para 31 questões. Auditoria em `docs/auditoria.md`.
