@@ -41,6 +41,15 @@ Campos de aprendizagem:
 1. Quatro jeitos em `AULAS[tema]`: `demo`, `simples`, `dia`, `empresa`. Cada um pede uma **ação**, e `ok` diz quando ela foi feita. Não pode começar pronto.
 2. Um gerador em `M.GERA[tema]`, com o campo `mao`. Sem gerador não há desafio depois da aula.
 
+## Voz do Bip
+
+As falas são áudios gravados (Kokoro, voz Dora), em `site/voz/`, uma frase por arquivo. Frase nova sem áudio sai na voz do navegador, e o `npm run teste` avisa quais faltam.
+
+- Mudou ou criou fala, questão ou explicação: siga o topo de `ferramentas/voz.py`. Ele grava só o que falta (cerca de 1,5 segundo por frase).
+- Texto montado na hora (com nome ou número) entra em `montadas()`, em `testes/falas.mjs`.
+- Pronúncia errada: ajuste `TROCAS` ou `INGLES` no gerador. Nunca mude o texto da tela por causa da voz.
+- Sem acesso ao modelo na sessão? Publique assim mesmo e anote em `ESTADO.md`.
+
 ## Nunca
 
 - Mudar ou reaproveitar `id` de questão ou de fase.

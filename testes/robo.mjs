@@ -3,8 +3,9 @@ import fs from 'node:fs';import{chromium}from'playwright';import{sobe}from'./ser
 const srv=await sobe(8123),bot=fs.readFileSync('testes/bot.js','utf8'),libs={'three.min.js':fs.readFileSync('node_modules/three/build/three.min.js','utf8'),'sql-asm.js':fs.readFileSync('node_modules/sql.js/dist/sql-asm.js','utf8')};
 const nav=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
 const ok=(c,t)=>{if(!c)throw new Error('FALHOU: '+t);console.log('ok  '+t)};
+const semVoz=new Set();
 async function abre(save){const c=await nav.newContext({viewport:{width:1280,height:760}}),g=await c.newPage();g.erros=[];g.on('pageerror',e=>g.erros.push(e.message));for(const[k,v]of Object.entries(libs))await g.route('**/'+k,r=>r.fulfill({body:v,contentType:'text/javascript'}));await g.route('**/fonts.g*/**',r=>r.abort());
- await g.goto('http://localhost:8123/');if(save){await g.evaluate(s=>localStorage.setItem('cidade-dos-dados-v1',JSON.stringify(s)),save);await g.reload()}await g.waitForFunction(()=>window.comecar&&document.getElementById('jogar').onclick,null,{timeout:20000});return g}
+ await g.goto('http://localhost:8123/');if(save){await g.evaluate(s=>localStorage.setItem('cidade-dos-dados-v1',JSON.stringify(s)),save);await g.reload()}await g.waitForFunction(()=>window.comecar&&document.getElementById('jogar').onclick,null,{timeout:20000});await g.exposeFunction('anotaFalta',l=>l.forEach(x=>semVoz.add(x)));await g.evaluate(()=>{M.ouviu=(t,f)=>f.length&&anotaFalta(f)});return g}
 const RESP=`(e)=>{const ar=M.arena();if(ar.guiando)document.querySelector('#qp .frase').click();const c=ar.o.indexOf(ar.q.c),i=e?(c+1)%5:c,p=M.plats[i];bot.vai(p.x,p.z,{tol:.6});bot.st(3);M.acao();M.marca('S');bot.st(50);if(M.arena()?.ensina)[...document.querySelectorAll('#qexp button')].find(b=>/Seguir/.test(b.textContent)).click();else M.acao();bot.st(10)}`,ev=(g,s,a)=>g.evaluate(`(${s})(${JSON.stringify(a)??''})`);
 try{
  /* 1. fase de SQL inteira, do zero */
@@ -31,6 +32,8 @@ try{
  ok((await g.evaluate(()=>M.consulta("SELECT nome FROM clientes WHERE cidade='SP'"))).rows.length===2,'mini banco roda');
  ok(await g.evaluate(async()=>{for(const t of Object.keys(M.GERA))for(let i=0;i<25;i++){const q=M.geraTreino(1,t)[0];if(new Set(q.alt).size!==5||q.porque.length!==5)return false;if(q.fixa&&/^\s*SELECT/i.test(q.codigo||'')){Object.assign(TABELAS,q.dados);if(String((await M.consulta(q.codigo)).rows.length)!==q.alt[q.c])return false}}return true}),'treino infinito com gabarito certo');
  for(const q of await g.evaluate(()=>QUESTOES.map(q=>q.id)))await g.evaluate(id=>{M.abreBancada(QUESTOES.find(q=>q.id===id));M.fechaBancada()},q);ok(!g.erros.length,'bancada abre em todas as questões '+g.erros.join('; '));
+ ok(await g.evaluate(async()=>{const L=window.VOZES.size,a=new Set();for(const s of['Isso!','Quase.','O WHERE tirou o Sul antes de agrupar.']){const r=await fetch('voz/'+M.chaveVoz(s)+'.mp3');if(!r.ok||(await new OfflineAudioContext(1,24000,24000).decodeAudioData(await r.arrayBuffer())).duration<.2)return false}return L>300}),'voz gravada: os áudios existem e abrem');
+ await g.evaluate(()=>{const lixo=/^(Oi|Tudo bem)/;for(const q of[...QUESTOES,...Object.keys(M.GERA).flatMap(t=>Array.from({length:12},()=>M.geraTreino(1,t)[0]))]){M.diz(M.leQuestao(q,[0,1,2,3,4]));q.porque.forEach(x=>M.diz(x));if(q.dados)Object.assign(TABELAS,q.dados);M.abreBancada(q);for(let i=0;i<160&&!M.$('banc').dataset.fim;i++){const b=[...document.querySelectorAll('#btabs button,#bpapel button,#bacoes button')];b[Math.random()*b.length|0]?.click()}delete M.$('banc').dataset.fim;M.fechaBancada()}M.calaVoz()});
  await g.click('#treino');await g.evaluate(bot);await ev(g,`()=>bot.espera(()=>!M.$('painel').hidden,900)`);for(let i=0;i<8;i++)await ev(g,RESP,false);ok(await g.evaluate(()=>!M.$('fim').hidden),'rodada de treino termina');await g.context().close();
  /* 4. fase de estatística inteira, do zero, com quem já tinha progresso no formato antigo */
  const velho={v:1,fase:4,ts:1,hat:1,atual:'e4-media',q:{'E1.08c-101':{n:3,ok:3,tot:4,p:0,due:'2026-12-01'},'E1.08a-101':{n:2,ok:2,tot:2,p:1,due:'2099-01-01'}},tr:{JOIN:{tot:8,ok:5}},d:{'2026-12-29':{s:3600,f:15,tot:12,ok:9,m:{a:1}}}};
@@ -74,5 +77,6 @@ try{
  /* 6. toda fase registrada precisa abrir e começar sem erro */
  const fases=await (async()=>{const x=await abre(),l=await x.evaluate(()=>FASES.map(f=>f.id));await x.context().close();return l})();
  for(const id of fases){g=await abre({v:1,fase:0,q:{},ts:1,atual:id});await g.click('#jogar');await g.evaluate(bot);await ev(g,`()=>bot.st(120)`);ok(await g.evaluate(i=>FASE.id===i&&M.modo!=='menu',id)&&!g.erros.length,`fase ${id} abre e começa ${g.erros.join('; ')}`);fs.mkdirSync('testes/fotos',{recursive:true});await g.evaluate(()=>M.rend.render(M.cena,M.cam));await g.screenshot({path:`testes/fotos/${id}.png`});await g.context().close()}
+ semVoz.delete('Oi.');semVoz.delete('Tudo bem?');if(semVoz.size)console.log(`\naviso: ${semVoz.size} frases sem áudio gravado (saem na voz do navegador). Rode ferramentas/voz.py:\n  `+[...semVoz].slice(0,25).join('\n  '));
  console.log('\nTudo certo.')
 }catch(e){console.error('\n'+e.message);process.exitCode=1}finally{await nav.close();srv.close()}
