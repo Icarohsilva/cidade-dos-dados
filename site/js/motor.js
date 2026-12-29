@@ -75,9 +75,16 @@ let ac=null,mudo=false;M.som=(tipo)=>{if(mudo)return;try{ac=ac||new(window.Audio
 /* ---------- voz ---------- */
 let tts=null,vozOn=true,fila=[],falando=0,ultima='';
 (async()=>{try{tts=await window.claude?.use?.('tts')}catch(e){}})();
+// Nota de cada voz pt-BR do navegador: feminina primeiro, e entre elas a mais natural. ruins = vozes que falharam nesta sessão.
+const ruins=new Set(),nota=v=>{const n=v.name;return(/natural|neural|online/i.test(n)?100:/google/i.test(n)?60:/enhanced|premium|aprimorad/i.test(n)?50:0)+(/francisca|thalita|google|luciana|maria|let[ií]cia|leila|brenda|elza|manuela|yara|giovanna|fernanda|vit[oó]ria|camila|female|feminin/i.test(n)?200:0)-(/daniel|ant[oô]nio|felipe|donato|fabio|humberto|julio|nicolau|valerio|ricardo|\bmale\b|masculin/i.test(n)?200:0)-(/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i.test(n)?100:0)};
+M.escolheVoz=l=>l.filter(v=>/^pt[-_]BR/i.test(v.lang)&&!ruins.has(v.name)).sort((a,b)=>nota(b)-nota(a))[0]||null;
+try{speechSynthesis.getVoices()}catch(e){}
+let falas=[];function navegador(s,acaba,eu){speechSynthesis.cancel();const v=M.escolheVoz(speechSynthesis.getVoices()),ps=s.split(/(?<=[.!?;:])\s+/).filter(p=>p.trim());if(!ps.length)ps.push(s);
+ falas=ps.map((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=1.05;if(v)u.voice=v;if(i===ps.length-1)u.onend=acaba;
+  u.onerror=e=>{if(eu!==vez||!v||ruins.has(v.name)||!/network|synthesis|unavailable/.test(e.error))return;ruins.add(v.name);navegador(ps.slice(i).join(' '),acaba,eu)};return u});falas.forEach(u=>speechSynthesis.speak(u))}
 let vez=0;function diz(t,fim){const eu=++vez,acaba=()=>{if(eu===vez)fim?.()};if(!vozOn)return false;const s=t.replace(/<[^>]+>/g,'').replace(/=/g,' igual a ').replace(/\bNULL\b/g,'nâl').replace(/\bBH\b/g,'Bê Agá').replace(/\bSP\b/g,'São Paulo').replace(/\bAND\b/g,'énd').replace(/\bOR\b/g,'ór').replace(/\bWHERE\b/g,'uér').replace(/\bJOIN\b/g,'djóin').replace(/\bINNER\b/g,'íner').replace(/\bLEFT\b/g,'léft').replace(/\bGROUP BY\b/g,'grúp bai').replace(/\bORDER BY\b/g,'órder bai').replace(/\bCOUNT\b/g,'cáunt').replace(/\bASC\b/g,'asc').replace(/\bDESC\b/g,'desc').replace(/\bSQL\b/g,'ésse quê éle');
  if(tts){tts.speak(s,{language:'pt-BR',voice:'rounded',rate:1.12}).then(acaba,e=>{if(e?.code==='not_granted')tts=null});return true}
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='pt-BR';u.rate=1.12;const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang));if(v)u.voice=v;u.onend=acaba;speechSynthesis.speak(u);return true}catch(e){}}
+ try{navegador(s,acaba,eu);return true}catch(e){}}
 M.calaVoz=()=>{vez++;try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
 M.fala=(...l)=>{fila=l.slice();prox()};
 function prox(){const t=fila.shift();if(t==null)return;ultima=t;$('fala').textContent=t;$('bip').hidden=false;falando=1.6+t.length*.062;const n=t;if(diz(t,()=>{if(ultima===n)falando=Math.min(falando,.45)}))falando=3.5+t.length*.1}

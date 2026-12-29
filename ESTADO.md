@@ -4,10 +4,7 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Voz do Bip feminina e mais humana no site:
-- [ ] escolher a melhor voz pt-BR do navegador, em `site/js/motor.js`
-- [ ] teste da escolha no robô
-- [ ] publicar
+Nada em andamento.
 
 ## Próximo passo
 
@@ -26,4 +23,5 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 29/12: voz do Bip. No site, o jogo escolhe a melhor voz feminina pt-BR do navegador (`M.escolheVoz`). A mais natural é a Francisca, no Edge.
 - 29/12: jogo criado. Fase E1 SQL básico completa, progresso, testes e publicação automática.
