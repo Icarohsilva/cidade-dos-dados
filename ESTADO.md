@@ -4,11 +4,6 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Login e ranking (29/12, 16h), no Supabase:
-- [ ] banco e função em `servidor/`
-- [ ] telas em `site/js/conta.js`, progresso por conta
-- [ ] testes, documentação e publicação
-
 Ensino, em paralelo (29/12, 16h). Arquivos novos, sem tocar em conta, login ou ranking:
 - [ ] fila de abril espalhada e textos dos degraus 3 a 5
 - [ ] fase `e4-prob`: probabilidade, condicional, eventos juntos
@@ -37,6 +32,7 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 29/12: login (apelido e senha), progresso por conta e ranking da semana. Falta ligar o login do Google no painel do Supabase; o botão aparece sozinho. Ver "Conta e ranking" em `docs/COMO-ATUALIZAR.md`.
 - 29/12: evolução do ensino. Certeza, dúvida ou chute; domínio por assunto; Bip explica de 5 jeitos (tecla N) e cria desafio novo; fase `e4-media`; escada de leitura; de 12 para 31 questões. Auditoria em `docs/auditoria.md`.
 - 29/12: celular refeito (em pé e deitado), câmera que gira 360 graus com dedo ou mouse, jogo instalável e que abre sem internet.
 - 29/12: voz do Bip gravada (Kokoro, Dora), igual em todo navegador, em `site/voz/`. Fala nova: ver "Voz do Bip" em `docs/COMO-ATUALIZAR.md`. Ícone do navegador em `site/icone.svg`.
