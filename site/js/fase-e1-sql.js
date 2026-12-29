@@ -1,0 +1,86 @@
+// FASE E1: SQL básico. Cada comando é uma AÇÃO: pegar (WHERE), ligar (JOIN), empilhar (GROUP BY), ordenar (ORDER BY).
+window.FASE={id:'e1-sql',poderes:['WHERE','JOIN','GROUP BY'],fim:'Você já usa WHERE, JOIN, GROUP BY e ORDER BY.'};
+(()=>{
+const T=window.THREE,{$,P,cena,bloco,solido,ilha,placa,cubo,mat,rnd,sql,acende,resultado,poeLinha,carta,andar,ganha,pinta,entraArena,plats}=M,V=(x,y,z)=>new T.Vector3(x,y,z);
+const COR={BH:[0x2f7df0,'#2f7df0'],SP:[0xf0573f,'#f0573f'],RJ:[0x27a866,'#27a866']};
+/* ---------- mundo ---------- */
+ilha(-7,7,-12,9,0);solido(-1.6,1.6,-1,0,-15.6,-12.9);ilha(-2,2,-16,-13,0);ilha(-2,2,-20,-17,.8);
+ilha(-12,12,-45,-21,0);ilha(-11,11,-61,-45,0,[0xe9c46a,0xf0d27e,0xe2ba5c],[0xb98a4a,0xa67a3e,0x8f8f98]);
+ilha(-12,12,-107,-88,0,[0x8f7be0,0x9c89ea,0x8370d6],[0x5c4a9c,0x514088,0x6b6b7a]);
+[[-5.5,0,6],[5.6,0,3],[-6,0,-6],[5.8,0,-9],[-11,0,-24],[11,0,-26],[-11.2,0,-40],[11,0,-41]].forEach(a=>M.arvore(...a,.9+rnd()*.35));
+[[-10.2,0,-91],[10.4,0,-90],[10.6,0,-104]].forEach(a=>M.arvore(...a,1,0xd86bb0));
+for(let i=0;i<34;i++){M.flor(-6+rnd()*12,0,-11+rnd()*18);M.flor(-11+rnd()*22,0,-43+rnd()*20)}
+// casinhas ao longe
+for(let i=0;i<20;i++){const l=i%2?1:-1,x=l*(24+rnd()*26),z=-8-rnd()*140,g=new T.Group(),h=3+rnd()*5,c=[0xf4a261,0x90be6d,0x577590,0xf28482,0xf6bd60][i%5];bloco(g,9,3,9,0x7ccf5f,0,-1.5,0);bloco(g,6,3,6,0x86592f,0,-4,0);bloco(g,4,h,4,c,0,h/2,0);bloco(g,4.8,.7,4.8,0x5a3d5c,0,h+.35,0);for(let k=0;k<h-1;k+=1.5)for(const s of[-1,1])bloco(g,.8,.8,.1,0xfff3b0,s*1,1+k,2.02,{liso:1,luz:0xffe27a});g.position.set(x,-3-rnd()*3,z);cena.add(g)}
+// placas de controle: tecla grande, quase sem texto
+const seta=placa(['W A S D'],3.4,1.2,{bg:'#1b1430',cor:'#ffe45c'});seta.position.set(-3.6,2.3,0);cena.add(seta);bloco(cena,.2,1.7,.2,0x8a5a33,-3.6,.85,-.1);
+const pul=placa(['ESPAÇO'],3.2,1.2,{bg:'#1b1430',cor:'#ffe45c'});pul.position.set(3.4,2.3,-9);cena.add(pul);bloco(cena,.2,1.7,.2,0x8a5a33,3.4,.85,-9.1);
+const seta3=new T.Group();bloco(seta3,.5,1,.5,0xffe45c,0,1.1,0,{liso:1,luz:0xffd23f});bloco(seta3,1.1,.4,.5,0xffe45c,0,.45,0,{liso:1,luz:0xffd23f});bloco(seta3,.6,.4,.5,0xffe45c,0,.08,0,{liso:1,luz:0xffd23f});seta3.visible=false;cena.add(seta3);
+let alvoSeta=null;
+/* ========== PODER 1: WHERE (pegar só as linhas certas) ========== */
+const muro=(x0,x1)=>{for(let x=x0;x<x1;x+=2)for(let y=0;y<4;y+=2)bloco(cena,2,2,1.2,(x/2+y/2)&1?0x8b93a8:0x9aa2b6,x+1,y+1,-45);for(let x=x0;x<x1;x+=4)bloco(cena,2,1,1.2,0x9aa2b6,x+1,4.5,-45);solido(x0,x1,0,9,-45.6,-44.4)};muro(-12,-2);muro(2,12);
+const porta=new T.Group();for(let y=0;y<4;y++)for(let x=0;x<4;x++)bloco(porta,.96,.96,.7,(x+y)&1?0xff7a2f:0xffa04d,x-1.5,y+.5,0);porta.position.set(0,0,-45);cena.add(porta);const sPorta=solido(-2,2,0,9,-45.4,-44.6);
+const fArco=placa(['WHERE'],7,1.9,{bg:'#1b1430',cor:'#ffe45c',borda:10,corBorda:'#ffe45c'});fArco.position.set(0,6.4,-44.8);cena.add(fArco);
+const CL=TABELAS.clientes.rows,filtros=[
+ {sql:[['SELECT * FROM clientes',0],['WHERE',1],["cidade = 'BH'",1]],ok:r=>r[1]==='BH',fala:'Pegue só quem é de BH. Encoste neles!',nao:r=>`${r[0]} é de ${r[1]}. Quero BH.`},
+ {sql:[['SELECT * FROM clientes',0],['WHERE',1],["cidade = 'BH'",1],['AND',1],['idade >= 18',1]],ok:r=>r[1]==='BH'&&r[2]>=18,fala:'Agora AND: tem que ser de BH e ter 18 ou mais. O número é a idade.',nao:r=>r[1]!=='BH'?`${r[0]} não é de BH.`:`${r[0]} é de BH, mas tem ${r[2]}. Com AND, precisa dos dois.`},
+ {sql:[['SELECT * FROM clientes',0],['WHERE',1],["cidade = 'BH'",1],['OR',1],["cidade = 'SP'",1]],ok:r=>r[1]==='BH'||r[1]==='SP',fala:'Agora OR: pode ser de BH ou de SP. Basta um!',nao:r=>`${r[0]} é do ${r[1]}. Não é BH nem SP.`}];
+let rod=0,cubos=[];const casas=[[-7,-29],[-2,-33],[4,-28],[8,-34],[-6,-38],[2,-39]];
+CL.forEach((r,i)=>{const g=cubo([r[1],r[2]+''],...COR[r[1]]);g.position.set(casas[i][0],0,casas[i][1]);cena.add(g);cubos.push({g,r,base:casas[i],f:i*1.7,vivo:true,bravo:0})});
+function rodada(i){rod=i;const f=filtros[i];sql(f.sql);acende(0);resultado(TABELAS.clientes.cols);cubos.forEach(c=>{c.vivo=true;c.g.visible=true;const p=c.g;M.anima(.5,t=>p.scale.setScalar(Math.max(.01,M.mola(t))))});M.fala(f.fala)}
+let f1=false;
+function fase1(dt,t){if(!f1){if(P.pos.z<-21.5&&P.pos.y>-1){f1=true;P.cp.set(0,.1,-23);rodada(0)}return}
+ for(const c of cubos){c.bravo-=dt;if(!c.vivo)continue;const a=t*.55+c.f,x=c.base[0]+Math.sin(a)*1.9,z=c.base[1]+Math.cos(a*.8)*1.6;c.g.position.set(x,Math.abs(Math.sin(t*5+c.f))*.35,z);c.g.rotation.y=c.bravo>0?Math.sin(t*40)*.35:Math.sin(t*1.3+c.f)*.25;
+  if(c.bravo<=0&&P.pos.y<2&&M.dist(c.g.position,P.pos)<1.15){const f=filtros[rod];if(f.ok(c.r)){c.vivo=false;M.som('certo');M.estouro(c.g.position.clone().setY(1),COR[c.r[1]][0],18);poeLinha(c.r);acende(1,2,3,4);const p0=c.g.position.clone();M.anima(.6,k=>{c.g.position.set(p0.x*(1-k),p0.y+Math.sin(k*3.14)*4+k*4,p0.z+(-45-p0.z)*k);c.g.scale.setScalar(1-k*.85);c.g.rotation.y=k*12},()=>c.g.visible=false);
+    if(!cubos.some(k=>k.vivo&&f.ok(k.r))){M.confete(P.pos.clone().setY(3),40);if(rod<2)M.depois(1.3,()=>rodada(rod+1));else M.depois(1,abre1);f1='espera';M.depois(1.35,()=>{if(rod<3)f1=true})}}
+   else{c.bravo=1;M.som('errado');M.empurra(c.g.position);M.fala(f.nao(c.r))}}}}
+function abre1(){f1='fim';carta('WHERE','Você só deixou passar as linhas que cumprem a regra. Isso é o WHERE: um filtro.',"WHERE cidade = 'BH' AND idade >= 18",'AND exige as duas regras. OR aceita qualquer uma.',()=>{ganha(1);portaAbre()})}
+function portaAbre(ja){sPorta.on=false;resultado();sql([]);if(ja){porta.visible=false;cubos.forEach(c=>{c.vivo=false;c.g.visible=false});return}M.som('alavanca');M.anima(1.2,t=>{porta.position.y=-4.2*M.suave(t)},()=>porta.visible=false);cubos.forEach(c=>{if(c.vivo){c.vivo=false;const p=c.g;M.anima(.4,t=>p.scale.setScalar(Math.max(.01,1-t)),()=>p.visible=false)}});M.fala('Portão aberto! Corre!')}
+/* ========== PODER 2: JOIN (ligar chave com chave faz a ponte) ========== */
+const PA=TABELAS.pacientes.rows,CO=TABELAS.consultas.rows,peds=[],caixas=[],pontes=[];
+PA.forEach((r,i)=>{const x=-8+i*4;bloco(cena,1.9,.5,1.9,0x6b5bd6,x,.25,-58);bloco(cena,1.4,.3,1.4,0x8f7be0,x,.65,-58);solido(x-.95,x+.95,0,.8,-58.95,-57.05);const pl=placa([r[0]+'',r[1]],1.7,1.7,{bg:'#3b2a8c',cor:'#fff',borda:12,corBorda:'#b9a8ff',fonte:.5});pl.position.set(x,2.9,-59);cena.add(pl);bloco(cena,.16,1.6,.16,0x4b3a9c,x,1.4,-59.05);
+ const g=new T.Group();bloco(g,3,1,3,0x6b5bd6,0,-.5,0);bloco(g,3,.12,3,0xa695ff,0,.0,0);g.position.set(0,-.06,-64.5-i*5);g.visible=false;cena.add(g);const s=solido(-1.5,1.5,-1,0,-66-i*5,-63-i*5,false);pontes.push({g,s,r});peds.push({x,z:-58,r,ok:false,pl})});
+CO.forEach((r,i)=>{const g=cubo([r[0]+'',r[1]],0xf59e1b,'#e58a00',1.25,false),pos=[[-7.5,-50],[6.5,-49.5],[-3,-52.5],[3,-51],[9,-53]][i];g.position.set(pos[0],0,pos[1]);cena.add(g);caixas.push({g,r,usada:false,casa:pos})});
+const marca=[];for(let i=0;i<5;i++){const m=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(3,1,3)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));m.position.set(0,-.5,-64.5-i*5);cena.add(m);marca.push(m)}
+function alavanca(x,y,z,l,css,cor){const g=new T.Group();bloco(g,1.3,.6,1,0x5d6377,0,.3,0);const h=new T.Group();h.position.y=.5;bloco(h,.2,1.5,.2,0xd8dbe6,0,.75,0);bloco(h,.5,.5,.5,cor,0,1.6,0,{luz:cor,f:.4});h.rotation.z=.5;g.add(h);const p=placa(l,3.3,1.3,{bg:css,cor:'#fff',borda:10});p.position.set(0,3.2,0);g.add(p);g.position.set(x,y,z);cena.add(g);const s=solido(x-.65,x+.65,y,y+.7,z-.5,z+.5);return{g,h,x,y,z,s,ok:false,mostra(v){g.visible=v;s.on=v}}}
+const aLeft=alavanca(9.4,0,-48,['LEFT JOIN'],'#c2185b',0xff4f8b);aLeft.mostra(false);
+let f2=false,feitas=0;const viga=(a,b,cor)=>{const m=new T.Mesh(new T.BoxGeometry(.18,.18,1),mat(cor,{liso:1,luz:cor,f:1}));cena.add(m);M.anima(.7,t=>{const e=a.clone().lerp(b,Math.min(1,t*1.6));m.position.copy(a).lerp(e,.5);m.scale.z=Math.max(.01,a.distanceTo(e));m.lookAt(e);m.visible=t<.95},()=>cena.remove(m))};
+const sobe=(p,ja)=>{p.g.visible=true;p.s.on=true;if(!ja)M.anima(.7,t=>{const e=M.mola(t);p.g.position.y=-.06-(1-t)*8;p.g.scale.set(e,1,e)},()=>{p.g.scale.setScalar(1);p.g.position.y=-.06})};
+function fase2(dt,t){if(!f2){if(P.pos.z<-46.2){f2=true;P.cp.set(0,.1,-47.5);sql([['SELECT * FROM pacientes',0],['INNER JOIN consultas',1],['ON paciente_id = id',1]]);acende(0);resultado(['id','paciente','consulta']);M.fala('Faça a ponte! Pegue uma caixa laranja com a tecla E.','Leve até o paciente com o mesmo número.')}return}
+ caixas.forEach((c,i)=>{if(!c.usada&&P.carga!==c.g)c.g.rotation.y=Math.sin(t*1.5+i)*.14});if(P.pos.z<-62&&P.pos.z>-84&&P.pos.y>-1)P.cp.set(0,.1,-60.2);if(P.pos.z<-88.6)P.cp.set(0,.1,-90)}
+function liga(p){const c=caixas.find(k=>k.g===P.carga);if(c.r[0]!==p.r[0]){M.som('errado');M.empurra(V(p.x,0,p.z),5);M.fala(c.r[0]===9?'O 9 não é de ninguém. Pode largar essa caixa.':`Caixa ${c.r[0]}, paciente ${p.r[0]}. As chaves não batem.`);return}
+ P.carga=null;c.usada=true;p.ok=true;feitas++;c.g.position.set(p.x,.8,p.z);c.g.rotation.y=0;c.g.scale.setScalar(.9);M.som('bloco');M.estouro(V(p.x,2,p.z),[0xf59e1b,0xb9a8ff],18);const b=pontes[p.r[0]-1];viga(V(p.x,1.6,p.z),b.g.position.clone().setY(0),0xffe45c);sobe(b);acende(1,2);poeLinha([p.r[0],p.r[1],c.r[1]]);M.treme(.15);
+ if(feitas===1)M.fala('Chave com chave: uma linha virou um bloco da ponte!');if(feitas===4){M.cine={p:V(13,9,-60),a:V(0,-1,-74)};M.modo='cena';M.fala('Tem um buraco. O Caio, número 3, não tem consulta.','O INNER JOIN só deixa quem tem par. Use a alavanca rosa!');M.depois(5.5,()=>{M.cine=null;M.modo='jogo';aLeft.mostra(true);alvoSeta=V(9.4,4.4,-48);M.estouro(V(9.4,1,-48),0xff4f8b,24)})}}
+function puxaLeft(){aLeft.ok=true;alvoSeta=null;M.som('alavanca');M.anima(.4,t=>aLeft.h.rotation.z=.5-t);sql([['SELECT * FROM pacientes',0],['LEFT JOIN consultas',1],['ON paciente_id = id',1]]);acende(0,1,2);fantasma();M.cine={p:V(13,9,-60),a:V(0,-1,-74)};M.modo='cena';resultado(['id','paciente','consulta'],PA.map(r=>[r[0],r[1],(CO.find(c=>c[0]===r[0])||[0,'NULL'])[1]]));
+ M.depois(2.6,()=>{M.cine=null;carta('JOIN','Você juntou duas tabelas pela chave. O INNER JOIN só guarda quem tem par. O LEFT JOIN guarda todos da esquerda, e completa com NULL.','FROM pacientes LEFT JOIN consultas','NULL não é zero: quer dizer que não existe valor.',()=>{ganha(2);M.fala('A ponte está inteira. Atravesse!')})})}
+function fantasma(ja){const p=pontes[2];p.g.children.forEach(m=>m.material=mat(0xffffff,{liso:1,op:.62,luz:0xff9ecb,f:.5}));const n=placa(['NULL'],2.6,1.2,{bg:null,cor:'#c2185b'});n.rotation.x=-Math.PI/2;n.position.y=.08;p.g.add(n);sobe(p,ja)}
+/* ========== PODER 3: GROUP BY + ORDER BY (empilhar e virar escada) ========== */
+const LJ={Sul:[0xf0573f,'#f0573f'],Norte:[0x2f7df0,'#2f7df0'],Leste:[0x27a866,'#27a866']},ZP=[-97.4,-101,-104.6],pads=[['Sul',0],['Norte',1],['Leste',2]].map(([n,i])=>{const g=new T.Group();bloco(g,3.2,.14,3.2,LJ[n][0],0,.07,0,{luz:LJ[n][0],f:.25});const p=placa([n],2.6,1,{bg:LJ[n][1],cor:'#fff',borda:8});p.position.set(-3.1,1.5,0);g.add(p);const q=placa(['0'],1.3,1.3,{bg:'#1b1430',cor:'#ffe45c',fonte:.75});q.position.set(3,1.5,0);g.add(q);g.position.set(0,0,ZP[i]);cena.add(g);return{n,g,q,k:0,max:TABELAS.vendas.rows.filter(r=>r[0]===n).length,s:solido(-1.5,1.5,0,.01,ZP[i]-1.5,ZP[i]+1.5,false)}});
+const cxv=TABELAS.vendas.rows.map((r,i)=>{const g=cubo([r[0]],...LJ[r[0]],1.4,false),pos=[[-9,-92],[-5.6,-94.5],[-8.5,-97],[9,-92.5],[6,-95],[8.6,-98]][i];g.position.set(pos[0],0,pos[1]);cena.add(g);return{g,r,usada:false,casa:pos}});
+const aAsc=alavanca(-7.5,0,-103.5,['ORDER BY ASC','1 → 2 → 3'],'#137a4a',0x3ddc84),aDesc=alavanca(7.5,0,-103.5,['ORDER BY DESC','3 → 2 → 1'],'#b3362a',0xff6b57);aAsc.mostra(false);aDesc.mostra(false);
+let f3=false,mexe=false;
+function fase3(){if(!f3){if(P.pos.z<-89){f3=true;P.cp.set(0,.1,-90);sql([['SELECT loja, COUNT(*) FROM vendas',0],['GROUP BY loja',1],['ORDER BY COUNT(*)',1]]);acende(0);resultado(['loja','COUNT(*)']);M.fala('Precisamos subir! Empilhe cada caixa na sua cor.')}return}if(P.pos.z<-107.4&&P.pos.y>5.5&&f3!=='fim'){f3='fim';P.cp.set(0,6.1,-109.5);carta('GROUP BY','Você juntou as linhas iguais em pilhas e contou cada uma. Depois colocou as pilhas em ordem e virou escada.','GROUP BY loja ORDER BY COUNT(*) ASC','ASC vai do menor para o maior. DESC, do maior para o menor.',()=>{ganha(3);entraArena('chefe')})}}
+function empilha(p){const c=cxv.find(k=>k.g===P.carga);if(c.r[0]!==p.n){M.som('errado');M.fala(`Essa caixa é do ${c.r[0]}. Ponha com as iguais.`);return}
+ P.carga=null;c.usada=true;c.pad=p;const y=p.k*1.5;p.k++;c.g.rotation.y=0;c.g.scale.set(2.14,1.071,2.14);const de=c.g.position.clone();c.g.position.set(0,y,p.g.position.z);M.anima(.35,t=>c.g.position.set(de.x*(1-t),y+(1-t)*3,de.z+(p.g.position.z-de.z)*t),()=>{c.g.position.set(0,y,p.g.position.z);p.s.on=true;p.s.y1=p.k*1.5;if(Math.abs(P.pos.x)<1.9&&Math.abs(P.pos.z-p.g.position.z)<1.9){P.pos.x=P.pos.x<0?-2:2}M.som('bloco');M.treme(.12);M.estouro(V(0,y+.3,p.g.position.z),LJ[p.n][0],14)});p.q.escreve([p.k+'']);acende(1);resultado(['loja','COUNT(*)'],pads.filter(q=>q.k).map(q=>[q.n,q.k]));
+ if(cxv.every(k=>k.usada))M.depois(.8,()=>{aAsc.mostra(true);aDesc.mostra(true);M.estouro(V(-7.5,1,-103.5),0x3ddc84,16);M.estouro(V(7.5,1,-103.5),0xff6b57,16);M.fala('Isso é GROUP BY: uma pilha por loja. Mas está fora de ordem.','Qual alavanca faz a escada subir até o muro?')})}
+function ordena(asc){if(mexe)return;mexe=true;const a=asc?aAsc:aDesc;M.som('alavanca');M.anima(.4,t=>a.h.rotation.z=.5-Math.sin(t*3.14)*1);const l=pads.slice().sort((x,y)=>asc?x.k-y.k:y.k-x.k);if(P.pos.y>.3&&Math.abs(P.pos.x)<2){P.pos.x=3.2}acende(2);resultado(['loja','COUNT(*)'],l.map(q=>[q.n,q.k]));$('letreiro').lastChild.textContent='ORDER BY COUNT(*) '+(asc?'ASC ':'DESC ');
+ pads.forEach(p=>{const z0=p.g.position.z,z1=ZP[l.indexOf(p)],lado=(z1>z0?1:z1<z0?-1:0)*0;p.s.on=false;const cs=cxv.filter(c=>c.pad===p);M.anima(1.3,t=>{const z=z0+(z1-z0)*M.suave(t),x=Math.sin(t*3.14)*(z1>z0?4.2:z1<z0?-4.2:0);p.g.position.set(x,0,z);cs.forEach(c=>{c.g.position.x=x;c.g.position.z=z})},()=>{p.g.position.x=0;p.s.z0=z1-1.5;p.s.z1=z1+1.5;p.s.on=true;mexe=false})});
+ M.depois(1.4,()=>{M.som('bloco');if(asc){M.som('certo');M.fala('Virou escada! Suba pulando.')}else M.fala('DESC começa no maior. Alto demais! Tente a outra.')})}
+/* ---------- ação da tecla E ---------- */
+function alvo(){const p=P.pos;/* alavanca tem prioridade, mesmo com caixa na mão */for(const[a,f]of[[aLeft,()=>!aLeft.ok&&puxaLeft()],[aAsc,()=>ordena(true)],[aDesc,()=>ordena(false)]])if(a.g.visible&&!(a===aLeft&&a.ok)&&Math.hypot(a.x-p.x,a.z-p.z)<2.4)return{x:a.x,y:2.5,z:a.z+.8,f};if(P.carga){if(p.z>-62){const q=peds.find(k=>!k.ok&&Math.hypot(k.x-p.x,k.z-p.z)<2.5);if(q)return{y:3.9,x:q.x,z:q.z+.4,f:()=>liga(q)}}else{const q=pads.find(k=>Math.hypot(p.x,k.g.position.z-p.z)<3.4&&Math.abs(k.g.position.z-p.z)<1.8);if(q)return{x:p.x*.6,y:q.k*1.5+2.2,z:q.g.position.z,f:()=>empilha(q)}}return null}
+ let m=null,d=2.1;for(const c of[...(f2&&feitas<4?caixas:[]),...(f3?cxv:[])]){if(c.usada)continue;const k=M.dist(c.g.position,p);if(k<d&&Math.abs(c.g.position.y-p.y)<1.5){d=k;m={x:c.g.position.x,y:2.3,z:c.g.position.z,f:()=>{P.carga=c.g;M.som('pega')}}}}if(m)return m;
+return null}
+M.acao=()=>{if(M.acaoBase())return;const a=alvo();if(a)return a.f();if(P.carga){const g=P.carga;P.carga=null;const x=P.pos.x+Math.sin(P.dir)*1.2,z=P.pos.z+Math.cos(P.dir)*1.2;g.position.set(Math.max(-10,Math.min(10,x)),0,P.pos.z>-62?Math.max(-60,Math.min(-46.5,z)):Math.max(-106,Math.min(-89,z)));M.som('tic')}};
+/* queda com caixa: a caixa volta para casa */
+M.caiu=()=>{const c=[...caixas,...cxv].find(k=>k.g===P.carga);if(c){P.carga=null;c.g.position.set(c.casa[0],0,c.casa[1])}};
+/* ---------- quadro a quadro ---------- */
+M.quadro=(dt,t)=>{const m=M.modo==='jogo';fArco.visible=P.pos.z>-40;if(m){if(sPorta.on)fase1(dt,t);if(!sPorta.on&&P.pos.z>-107&&!M.naArena())fase2(dt,t);if(aLeft.ok&&!M.naArena())fase3(dt)}
+ const a=m&&!M.naArena()?alvo():null;M.quadroBase(dt,t,a);
+ seta3.visible=!!alvoSeta;if(alvoSeta){seta3.position.copy(alvoSeta);seta3.position.y+=Math.sin(t*5)*.3;seta3.rotation.y=t*2}
+};
+/* ---------- começar / continuar ---------- */
+const inicio=[[0,.1,4],[0,.1,-47.5],[0,.1,-90],[0,6.1,-109.5]];
+window.comecar=modo=>{const f=modo==='repetir'?0:M.prog();if(modo==='repetir')modo=null;for(let i=0;i<f;i++)andar(i,true);pinta();if(f>=1){portaAbre(true);f1='fim'}if(f>=2){pontes.forEach((p,i)=>{if(i!==2)sobe(p,true)});fantasma(true);aLeft.ok=true;f2=true;caixas.forEach((c,i)=>{c.usada=true;const k=peds.find(p=>p.r[0]===c.r[0]);if(k){k.ok=true;c.g.position.set(k.x,.8,k.z)}})}if(f>=3)f3='fim';
+ $('bip').hidden=true;$('hud').hidden=false;if(modo||f>=3)return entraArena(modo||'chefe');const p=inicio[f];P.pos.set(...p);P.cp.set(...p);P.dir=Math.PI;M.camJa();M.modo='jogo';if(f===0)M.fala('Oi! Eu sou o Bip. Ande com W, A, S, D. Vem comigo!','Barra de espaço pula. Atravesse as pedras.')};
+window.__t={P,M,peds,caixas,cxv,pads,plats,cubos,filtros,aLeft,aAsc,aDesc,get ar(){return M.arena()},alvo};
+})();
