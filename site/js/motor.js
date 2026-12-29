@@ -3,6 +3,10 @@
 window.M=(()=>{
 const M={},T=window.THREE,$=i=>document.getElementById(i);
 M.$=$;
+const dedo=M.dedo=matchMedia('(pointer:coarse)').matches;
+// no celular, a fala e as placas citam os botões da tela, e não o teclado
+M.toqueTexto=t=>t.replace('Ande com W, A, S, D.','Ande com o controle da esquerda.').replace('Barra de espaço pula.','O botão Pular faz você pular. Arraste a tela para girar a câmera.').replace(/com a tecla E\b/g,'com o botão E');
+const PLACA_DEDO={'W A S D':'ANDE','ESPAÇO':'PULE'};
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- cena ---------- */
 const cena=M.cena=new T.Scene();cena.fog=new T.Fog(0x9fdcf5,55,150);
@@ -50,7 +54,7 @@ M.flor=(x,y,z)=>{const g=new T.Group(),c=[0xff5d73,0xffd23f,0xffffff,0xb07cff][(
 const nuvens=[];for(let i=0;i<26;i++){const g=new T.Group(),n=3+(rnd()*3|0);for(let k=0;k<n;k++){const b=bloco(g,4+rnd()*5,1.4+rnd(),3+rnd()*3,0xffffff,k*3-n*1.5,rnd(),rnd()*3,{liso:1,luz:0xffffff,f:.35});b.castShadow=b.receiveShadow=false}
  const lado=rnd()<.5?-1:1;g.position.set(lado*(28+rnd()*60),27+rnd()*22,20-rnd()*200);cena.add(g);nuvens.push(g)}
 /* ---------- textos no mundo ---------- */
-M.textura=(linhas,{bg='#fff',cor='#1b1430',w=256,h=256,borda=0,fonte=.42,corBorda='#1b1430'}={})=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+M.textura=(linhas,{bg='#fff',cor='#1b1430',w=256,h=256,borda=0,fonte=.42,corBorda='#1b1430'}={})=>{if(dedo)linhas=linhas.map(l=>PLACA_DEDO[l]||l);const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h)}if(borda){g.strokeStyle=corBorda;g.lineWidth=borda;g.strokeRect(borda/2,borda/2,w-borda,h-borda)}
  const n=linhas.length;linhas.forEach((t,i)=>{let px=h*fonte*(i&&n>1?.8:1);const f=()=>g.font=`800 ${px}px "Baloo 2","Trebuchet MS",sans-serif`;f();while(g.measureText(t).width>w*.88&&px>10){px-=3;f()}
   g.textAlign='center';g.textBaseline='middle';g.fillStyle=cor;g.fillText(t,w/2,h*((i+.5)/n*.84+.1))});
@@ -98,7 +102,7 @@ let vez=0;function diz(t,fim){const eu=++vez,acaba=()=>{if(eu===vez)fim?.()};par
  const reserva=()=>{if(eu===vez)try{navegador(s,acaba,eu)}catch(e){}},ps=M.partes(t);M.ouviu?.(t,ps.filter(p=>!temVoz(p)));
  if(ps.length&&ps.every(temVoz))gravada(ps,acaba,eu).catch(reserva);else reserva();return true}
 M.calaVoz=()=>{vez++;paraVoz();try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
-M.fala=(...l)=>{fila=l.slice();prox();if(ac&&vozOn)fila.forEach(t=>M.partes(t).filter(temVoz).forEach(p=>busca(p).catch(()=>{})))};
+M.fala=(...l)=>{fila=dedo?l.map(M.toqueTexto):l.slice();prox();if(ac&&vozOn)fila.forEach(t=>M.partes(t).filter(temVoz).forEach(p=>busca(p).catch(()=>{})))};
 function prox(){const t=fila.shift();if(t==null)return;ultima=t;$('fala').textContent=t;$('bip').hidden=false;falando=1.6+t.length*.062;const n=t;if(diz(t,()=>{if(ultima===n)falando=Math.min(falando,.45)}))falando=3.5+t.length*.1}
 M.calaFila=()=>{fila=[];falando=0;$('bip').hidden=true;M.calaVoz()};
 M.repete=()=>{if(M.lerPergunta)return M.lerPergunta();if(ultima){diz(ultima);$('bip').hidden=false;falando=3+ultima.length*.05}};M.diz=diz;
@@ -114,12 +118,15 @@ const P=M.P={pos:new T.Vector3(0,0,4),v:new T.Vector3(),chao:false,coy:0,buf:0,d
 // Bip, o drone que fala
 const bip=M.bip=new T.Group();{bloco(bip,.6,.48,.5,0xf4f7ff,0,0,0,{liso:1});bloco(bip,.46,.28,.06,0x1b1430,0,0,.26,{liso:1});for(const s of[-1,1])bloco(bip,.09,.12,.03,0x5cf2ff,s*.1,.01,.3,{liso:1,luz:0x5cf2ff});bip.h=bloco(bip,1.1,.05,.14,0x38c6ff,0,.36,0,{liso:1});bloco(bip,.08,.14,.08,0x8b93a8,0,.28,0);cena.add(bip)}
 /* ---------- controles ---------- */
-const tec=M.tec={};let yaw=0,arr=null;M.modo='menu';
+const tec=M.tec={};let yaw=0;M.modo='menu';
 const mapa={KeyW:'f',ArrowUp:'f',KeyS:'t',ArrowDown:'t',KeyA:'e',ArrowLeft:'e',KeyD:'d',ArrowRight:'d'};
 addEventListener('keydown',e=>{if(M.bancada||M.aberto||e.target?.closest?.('textarea,input'))return;if(e.code==='KeyB'&&!e.repeat)M.teclaB?.();if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(mapa[e.code])tec[mapa[e.code]]=1;if(e.repeat)return;
  if(e.code==='Space')P.buf=.14;if(e.code==='KeyE'||e.code==='Enter'){if(M.modo!=='menu'&&!(e.code==='Enter'&&document.activeElement?.tagName==='BUTTON')){e.preventDefault();M.acao()}}if(e.code==='KeyR')M.repete()});
 addEventListener('keyup',e=>{if(mapa[e.code])tec[mapa[e.code]]=0});addEventListener('blur',()=>{for(const k in tec)tec[k]=0});
-const tela=$('tela');tela.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')arr=e.clientX});addEventListener('pointermove',e=>{if(arr!=null){yaw=Math.max(-.9,Math.min(.9,yaw-(e.clientX-arr)*.005));arr=e.clientX}});addEventListener('pointerup',()=>arr=null);
+/* câmera: arrastar com o mouse ou com o dedo dá a volta completa. Na arena, só um pouco para cada lado */
+let inc=0,quem=null,ax=0,ay=0;const tela=$('tela');M.gira=(dx,dy=0)=>{yaw-=dx;if(cf.ymin!=null)yaw=Math.max(-.9,Math.min(.9,yaw));inc=Math.max(-.38,Math.min(.6,inc+dy))};M.centra=()=>{yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));volta=1};let volta=0;M.giro=()=>yaw;
+tela.addEventListener('pointerdown',e=>{if(quem!=null)return;quem=e.pointerId;ax=e.clientX;ay=e.clientY;volta=0;try{tela.setPointerCapture(quem)}catch(x){}});
+tela.addEventListener('pointermove',e=>{if(e.pointerId!==quem)return;const f=e.pointerType==='mouse'?.005:.0075;M.gira((e.clientX-ax)*f,(e.clientY-ay)*f*.6);ax=e.clientX;ay=e.clientY});for(const n of['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(n,e=>{if(e.pointerId===quem)quem=null});
 const joy=$('joy'),bola=$('bola');M.jx=0;M.jz=0;const jm=e=>{const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const n=Math.max(1,Math.hypot(x,y));M.jx=x/n;M.jz=y/n;bola.style.transform=`translate(${M.jx*34}px,${M.jz*34}px)`};
 joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId);jm(e)});joy.addEventListener('pointermove',e=>{if(joy.hasPointerCapture(e.pointerId))jm(e)});for(const n of['pointerup','pointercancel'])joy.addEventListener(n,()=>{M.jx=M.jz=0;bola.style.transform=''});
 $('bpulo').addEventListener('pointerdown',e=>{e.preventDefault();P.buf=.14});$('bacao').addEventListener('pointerdown',e=>{e.preventDefault();M.acao()});
@@ -139,10 +146,14 @@ M.empurra=(de,f=9)=>{const d=P.pos.clone().sub(de);d.y=0;d.normalize();P.v.x=d.x
 let trem=0;M.treme=f=>{if(!calmo)trem=f};
 /* ---------- câmera ---------- */
 const cf=M.cf={h:7.2,d:11.5,frente:3.2,alvoY:1.2},cp=new T.Vector3(0,9,18),ca=new T.Vector3();M.cine=null;
-function camera(dt){let al,po;if(M.cine){po=M.cine.p;al=M.cine.a}else{const s=Math.sin(yaw),c=Math.cos(yaw),p=P.pos;po=new T.Vector3(p.x*(cf.x??1)+s*cf.d,Math.max(p.y,cf.ymin??-5)+cf.h,p.z+c*cf.d);al=new T.Vector3(p.x*(cf.x??1)-s*cf.frente,Math.max(p.y,cf.ymin??-5)+cf.alvoY,p.z-c*cf.frente)}
+// parede entre a câmera e o personagem: a câmera chega mais perto e sobe, em vez de ficar presa atrás dela
+function livre(o,d){let m=1;for(const s of solidos){if(!s.on||s.x1-s.x0<1&&s.z1-s.z0<1)continue;let a=0,b=1;for(const[k,l,h]of[['x',s.x0-.3,s.x1+.3],['y',s.y0,Math.min(s.y1,s.y0+5.2)],['z',s.z0-.3,s.z1+.3]]){if(Math.abs(d[k])<1e-6){if(o[k]<l||o[k]>h){a=2;break}continue}let p=(l-o[k])/d[k],q=(h-o[k])/d[k];if(p>q)[p,q]=[q,p];a=Math.max(a,p);b=Math.min(b,q)}if(a<=b&&a>0&&a<m)m=a}return m<1?Math.max(.02,m-.05):1}
+const olho=new T.Vector3(),raio=new T.Vector3();
+function camera(dt){let al,po;if(volta){yaw*=Math.exp(-dt*9);inc*=Math.exp(-dt*9);if(Math.abs(yaw)+Math.abs(inc)<.01)yaw=inc=volta=0}if(M.cine){po=M.cine.p;al=M.cine.a}else{const s=Math.sin(yaw),c=Math.cos(yaw),p=P.pos,r=Math.hypot(cf.h,cf.d),e=Math.atan2(cf.h,cf.d)+inc,h=r*Math.sin(e),d=r*Math.cos(e);po=new T.Vector3(p.x*(cf.x??1)+s*d,Math.max(p.y,cf.ymin??-5)+h,p.z+c*d);al=new T.Vector3(p.x*(cf.x??1)-s*cf.frente,Math.max(p.y,cf.ymin??-5)+cf.alvoY,p.z-c*cf.frente);
+  if(cf.ymin==null){olho.set(p.x,p.y+1.6,p.z);const m=livre(olho,raio.copy(po).sub(olho));if(m<1){po.copy(olho).addScaledVector(raio,m);po.y+=(1-m)*5.2}}}
  const k=1-Math.exp(-dt*(M.cine?2.4:6.5));cp.lerp(po,k);ca.lerp(al,k);cam.position.copy(cp);if(trem>0){trem-=dt;cam.position.x+=(Math.random()-.5)*trem;cam.position.y+=(Math.random()-.5)*trem}cam.lookAt(ca)}
 M.nitidez=v=>{dens=v;rend.setPixelRatio(v);tam();lento=-1e9};
-M.camJa=()=>{const p=P.pos;cp.set(p.x,p.y+cf.h,p.z+cf.d);ca.set(p.x,p.y+cf.alvoY,p.z-cf.frente);yaw=0};
+M.camJa=()=>{const p=P.pos;cp.set(p.x,p.y+cf.h,p.z+cf.d);ca.set(p.x,p.y+cf.alvoY,p.z-cf.frente);yaw=inc=0};
 /* ---------- salvar: navegador, e banco do artifact quando existir ---------- */
 const CH='cidade-dos-dados-v1';let db=null;M.save={v:1,fase:0,q:{},ts:0};M.onSave=()=>{};
 try{const s=JSON.parse(localStorage.getItem(CH));if(s?.v===1)M.save=s}catch(e){}

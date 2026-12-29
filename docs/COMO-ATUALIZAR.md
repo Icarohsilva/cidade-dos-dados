@@ -36,6 +36,14 @@ As falas são áudios gravados (Kokoro, voz Dora), em `site/voz/`, uma frase por
 - Pronúncia errada: ajuste `TROCAS` ou `INGLES` no gerador. Nunca mude o texto da tela por causa da voz.
 - Sem acesso ao modelo na sessão? Publique assim mesmo e anote em `ESTADO.md`.
 
+## Celular e aplicativo
+
+- Todo ajuste de tela pequena ou de toque fica em `site/css/celular.css` e `site/js/celular.js`. O `index.html` cuida do computador.
+- Peça nova na tela do jogo (`#hud`)? Some em `cruza()`, em `testes/celular.mjs`: ele falha se algo fica em cima de outra coisa, em pé ou deitado.
+- Texto que cita tecla: some a versão de toque em `M.toqueTexto`, em `motor.js`. "(E)", "(B)" e "(Esc)" somem sozinhos dos botões no celular.
+- Fase nova: paredes criadas com `solido()` já desviam a câmera.
+- O jogo é instalável e abre sem internet (`site/sw.js`). Página e código vêm da rede primeiro, então publicar basta. Bibliotecas ficam em `site/lib/` (three e sql.js, MIT; Baloo 2, OFL).
+
 ## Nunca
 
 - Mudar ou reaproveitar `id` de questão ou de fase.

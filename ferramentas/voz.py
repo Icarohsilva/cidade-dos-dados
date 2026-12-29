@@ -19,7 +19,7 @@ INGLES = {'WHERE': 'wˈɛɹ', 'LEFT JOIN': 'lˈɛft ʤˈɔɪn', 'INNER JOIN': '�
           'GROUP BY': 'ɡɾˈup bˈaɪ', 'ORDER BY': 'ˈɔɹdɚ bˈaɪ', 'COUNT': 'kˈaʊnt', 'AND': 'ˈænd', 'OR': 'ˈɔɹ', 'DISTINCT': 'dɪstˈɪŋkt',
           'HAVING': 'hˈævɪŋ', 'SELECT': 'səlˈɛkt', 'FROM': 'fɹˈʌm', 'Bug': 'bˈʌɡ'}
 TROCAS = [(r'sinal <>', 'sinal de menor e maior'), (r'<>', ' diferente de '), (r'>=', ' maior ou igual a '), (r'<=', ' menor ou igual a '), (r'=', ' igual a '), (r'<', ' menor que '),
-          (r'>', ' maior que '), (r'\+', ' mais '), (r'W, A, S, D', 'dáblio, á, ésse, dê'), (r'aperte E\b', 'aperte a tecla é'), (r'tecla E\b', 'tecla é'),
+          (r'>', ' maior que '), (r'\+', ' mais '), (r'W, A, S, D', 'dáblio, á, ésse, dê'), (r'aperte E\b', 'aperte a tecla é'), (r'(tecla|botão) E\b', r'\1 é'),
           (r'\b(do|de|no) (RJ)\b', 'do Rio de Janeiro'), (r'\bdo (SP|BH|MG)\b', r'de \1'), (r'\b(\w+)_id\b', r'\1 i dê'), (r'\b[Ii]ds\b', 'i dês'), (r'\b[Ii]d\b', 'i dê'),
           (r'\buf\b|\bUF\b', 'u éfe'), (r'\bNULL\b', 'nulo'), (r'\bASC\b', 'ásqui'), (r'\bDESC\b', 'désqui'), (r'\bSQL\b', 'ésse quê éle'), (r'\bTED\b', 'téd'),
           (r'\bpix\b', 'Pix'), (r'Raio-X', 'raio xis'), (r'Bug-Mor', 'Bug Mor'), (r'1ª', 'primeira'), (r'2ª', 'segunda'), (r'3ª', 'terceira'),
@@ -90,10 +90,12 @@ def main():
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/fala.wav', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', str(f)], check=True)
         if i % 50 == 0:
             print(i, len(lista), flush=True)
-    vivos = {h for h, _ in lista}
-    for f in SITE.glob('*.mp3'):
-        if f.stem not in vivos:
-            f.unlink()
+    # frases do treino são sorteadas: um áudio fora desta lista ainda pode ser usado. Só apaga com --limpa.
+    if '--limpa' in sys.argv:
+        for f in SITE.glob('*.mp3'):
+            if f.stem not in {h for h, _ in lista}:
+                f.unlink()
+    vivos = {f.stem for f in SITE.glob('*.mp3')}
     (SITE / 'lista.js').write_text('// Gerado por ferramentas/voz.py. Frases que têm áudio gravado.\nwindow.VOZES=new Set("' + ' '.join(sorted(vivos)) + '".split(" "));\n', encoding='utf8')
     print('pronto', len(vivos))
 

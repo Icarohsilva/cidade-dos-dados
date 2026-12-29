@@ -1,0 +1,60 @@
+/* CELULAR: tudo que muda em tela de toque ou tela pequena. Fica por último para valer sobre o index.html.
+   Em pé: ferramentas, poderes, letreiro e resultado empilhados no alto; Bip logo acima dos controles.
+   Deitado: resultado à esquerda, letreiro no meio, Bip entre os controles. */
+:root{--sc:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--se:env(safe-area-inset-left,0px);--sd:env(safe-area-inset-right,0px)}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#bcam{display:none}
+@media(pointer:coarse){
+ body{-webkit-touch-callout:none}
+ /* menu */
+ #menu{overflow:auto;justify-content:flex-start;padding:calc(14px + var(--sc)) calc(18px + var(--sd)) calc(18px + var(--sb)) calc(18px + var(--se));background:linear-gradient(#0000 10%,#1b1430e6 70%)}
+ #menu h1{margin-top:auto;font-size:min(17vw,19vh)}#menu p{font-size:18px;margin-bottom:14px}
+ /* alto da tela */
+ #topo{top:calc(8px + var(--sc));left:calc(8px + var(--se));gap:6px}#topo button{width:44px}
+ #poderes{top:calc(58px + var(--sc));left:calc(8px + var(--se));right:auto;gap:5px}#poderes li{font-size:12px;padding:2px 8px;border-radius:8px}
+ #letreiro{top:calc(90px + var(--sc));left:calc(8px + var(--se));right:calc(8px + var(--sd));transform:none;max-width:none;width:fit-content;font-size:13px;line-height:1.35;padding:6px 12px;border-radius:12px;text-align:left}
+ #resultado{left:calc(8px + var(--se));top:calc(var(--lt,90px) + 6px);bottom:auto;font-size:13px;line-height:1.25;padding:5px 10px 7px;border-radius:12px}#resultado b{font-size:12px}
+ /* controles */
+ #joy{left:calc(14px + var(--se));bottom:calc(14px + var(--sb));width:116px;height:116px;background:#ffffff59}
+ #toque{right:calc(14px + var(--sd));bottom:calc(18px + var(--sb));gap:10px}#toque button{width:76px;height:76px}
+ #bcam{display:grid;place-items:center;position:absolute;right:calc(14px + var(--sd));bottom:calc(104px + var(--sb));width:46px;height:46px;padding:0;border-radius:50%;background:#1b1430cc;color:#fff}#bcam svg{width:24px;height:24px}#hud[data-arena] #bcam{display:none}
+ #bip{left:calc(8px + var(--se));right:calc(8px + var(--sd));bottom:calc(158px + var(--sb));transform:none;margin:0 auto;width:fit-content;max-width:480px;font-size:17px;line-height:1.25;padding:8px 16px 8px 10px;gap:10px}
+ /* pergunta */
+ #hud[data-arena] #topo{top:auto;bottom:calc(20px + var(--sb));left:calc(138px + var(--se))}#hud[data-arena] #topo button:not(#bmenu){display:none}
+ #painel{top:calc(6px + var(--sc));width:auto;left:calc(6px + var(--se));right:calc(6px + var(--sd));transform:none;padding:8px 12px 10px;gap:7px;border-radius:18px;max-height:calc(100dvh - 158px - var(--sc) - var(--sb));overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+ #painel .cab{font-size:14px;gap:6px}#painel .cab>span:last-child{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}#painel .cab button{min-height:38px;padding:0 12px;font-size:14px}
+ #q{gap:6px 18px}#qtab{gap:18px;font-size:14px;line-height:1.2}#qcod{font-size:13px;padding:6px 10px}#qp{font-size:17px}
+ #qalt{gap:6px}#qalt button{font-size:15px;min-height:44px;padding:5px 8px}#qexp{font-size:16px}
+ /* cartões */
+ #carta,#fim{padding:calc(10px + var(--sc)) calc(10px + var(--sd)) calc(10px + var(--sb)) calc(10px + var(--se))}.cx{max-height:calc(100dvh - 20px - var(--sc) - var(--sb));overflow:auto;padding:16px 18px 18px;border-radius:22px}.cx p{font-size:18px;margin-bottom:10px}.cx .pv{font-size:16px}.cx code{margin-bottom:10px}
+ /* janelas: título e Fechar sempre à vista */
+ #banc,#prog,#prof{padding:calc(6px + var(--sc)) calc(6px + var(--sd)) calc(6px + var(--sb)) calc(6px + var(--se))}
+ .bcx{padding:0 14px 16px;border-radius:20px;overscroll-behavior:contain;max-height:calc(100dvh - 12px - var(--sc) - var(--sb))}
+ .btopo{position:sticky;top:0;z-index:3;background:#fff;margin:0 -14px;padding:10px 14px 8px;gap:6px}.btopo h2{font-size:25px}.btopo button{padding:0 14px;font-size:16px}
+ #prog .btopo{flex-wrap:nowrap}#pabas{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;touch-action:pan-x}#pabas button{flex:none}#pfecha{flex:none;background:var(--lar)!important}
+ #bsql,#pcod,#bnum{font-size:16px}
+}
+/* em pé */
+@media(pointer:coarse) and (orientation:portrait){
+ .bts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bts button{padding:8px 10px;font-size:17px;line-height:1.1}.bts .ir{font-size:24px;padding:10px}.bts .ir,.bts .dia,.bts #recom{grid-column:1/-1}
+ #q{grid-template-columns:1fr}#qalt{grid-template-columns:1fr}
+ #banc .btopo h2,#prof .btopo h2{flex:1 1 40%}#bfecha,#pfec{order:0}#amao,#arod{order:1;flex:1 1 40%}
+ .pdis{grid-template-columns:1fr}
+}
+/* celular estreito */
+@media(pointer:coarse) and (max-width:379px){#joy{width:98px;height:98px}#toque{gap:8px}#toque button{width:66px;height:66px;font-size:16px}#hud[data-arena] #topo{left:calc(122px + var(--se))}}
+/* deitado: pouca altura */
+@media(pointer:coarse) and (orientation:landscape){
+ #menu h1{font-size:min(9vw,17vh)}#menu h1 br{display:none}.bts{gap:8px}.bts button{font-size:16px;padding:6px 16px}.bts .ir{font-size:21px;padding:7px 34px}
+ #poderes{top:calc(12px + var(--sc));left:auto;right:calc(8px + var(--sd))}
+ #letreiro{top:calc(58px + var(--sc));left:calc(212px + var(--se));right:calc(76px + var(--sd));margin:0 auto;font-size:12.5px;padding:5px 12px;text-align:center}
+ #resultado{top:calc(58px + var(--sc));max-width:200px;font-size:12px;line-height:1.15}#resultado td,#resultado th{padding-right:7px}
+ #joy{width:108px;height:108px}
+ #bip{left:calc(134px + var(--se));right:calc(188px + var(--sd));bottom:calc(10px + var(--sb));font-size:16px;line-height:1.2}
+ #hud[data-arena] #toque{flex-direction:column-reverse}#hud[data-arena] #bip{right:calc(104px + var(--sd))}#hud[data-arena] #topo{left:calc(8px + var(--se));top:calc(8px + var(--sc));bottom:auto}
+ #painel{left:calc(130px + var(--se));right:calc(98px + var(--sd));max-height:calc(100dvh - 12px - var(--sc) - var(--sb))}
+ #qalt{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+ .cx{max-width:660px}.cx h2{font-size:38px}.cx p{font-size:17px}
+}
+/* aviso de instalação */
+#dicapp{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(12px + var(--sb));margin:0 auto;max-width:460px;background:#fff;color:var(--tinta);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 #1b143040;font-size:17px}#dicapp b{color:var(--lar)}#dicapp button{background:var(--sol);padding:4px 22px;font-weight:800;margin-top:8px;display:block}
