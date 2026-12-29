@@ -2,7 +2,7 @@
 // Não é IA ao vivo: ele guarda, por assunto, qual jeito me fez acertar o desafio seguinte, e começa por esse.
 (()=>{
 const {$}=M,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},ORD=['demo','simples','dia','empresa','mao'];
-const real=t=>AULA_DE[t]?AULA_DE[t].slice().sort((a,b)=>(M.notaTema(a)??.5)-(M.notaTema(b)??.5))[0]:t;
+const real=M.temaReal=t=>AULA_DE[t]?AULA_DE[t].slice().sort((a,b)=>(M.notaTema(a)??.5)-(M.notaTema(b)??.5))[0]:t;
 M.temAula=t=>!!AULAS[real(t)];
 const dados=t=>{const D=M.save.dm=M.save.dm||{};const x=D[t]=D[t]||M.dominioDe(t);return x.j=x.j||{}};
 /* j[jeito]=[vezes, acertos no desafio, última vez, deu certo na última]. Jeito novo tem crédito de 1 em 2; se o último falhou, ele perde a vez */

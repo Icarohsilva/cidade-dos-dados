@@ -5,12 +5,12 @@ O que havia de verdade no código e no jogo rodando, comparado com o pedido de e
 | Melhoria | Antes | Agora |
 |---|---|---|
 | A. Professor adaptativo | Parcial: dizia por que a letra estava errada e seguia | Feito: 5 jeitos de explicar, troca sozinho, tecla N, desafio novo depois |
-| B. Laboratórios | Parcial: fase de SQL e mini banco | Parcial: SQL e estatística descritiva. Faltam engenharia, ML e BI |
+| B. Laboratórios | Parcial: fase de SQL e mini banco | Parcial: SQL, estatística descritiva, probabilidade e lógica. Faltam engenharia, ML e BI |
 | C. Explicação progressiva | Parcial: ação, nome técnico, chefe | Feito para SQL e estatística, com caso aplicado e texto de prova |
 | D. Domínio | Não existia: só porcentagem acumulada | Feito: certeza, ajuda, tempo, dias e situações diferentes |
 | E. Revisão inteligente | Parcial: intervalos prontos, sem confiança nem prioridade | Feito: dúvida e chute pesam, fraco vem antes, parecidos lado a lado |
-| F. Escada de leitura | Não existia: maior enunciado com 15 palavras | Feito: 5 degraus. O banco ainda é pequeno nos degraus 3 a 5 |
-| G. Passo a passo | Parcial: só SQL | Parcial: SQL e conta. Faltam lógica, programação e leitura de gráfico |
+| F. Escada de leitura | Não existia: maior enunciado com 15 palavras | Feito: 5 degraus. São 29 questões nos degraus 3 a 5 |
+| G. Passo a passo | Parcial: só SQL | Parcial: SQL, conta, probabilidade e tabela-verdade. Faltam programação e leitura de gráfico |
 | H. Missão que mistura tudo | Não existia | Não existe. Só faz sentido com E3 e E5 prontos |
 | I. Acessibilidade | Parcial: voz, repetir e legenda | Velocidade da voz e repetir demonstração. Legenda por frase, não por palavra |
 
@@ -20,9 +20,9 @@ O que havia de verdade no código e no jogo rodando, comparado com o pedido de e
 2. **Lutar de novo no mesmo dia inflava a revisão.** Agora acerto adiantado não sobe nível.
 3. **Erro antigo pesava para sempre**, porque o ponto fraco era a porcentagem da vida toda. Agora o recente pesa mais.
 4. **O treino só ficava mais difícil**, mesmo errando 10 seguidas. Agora também desce.
-5. **O jogo tinha 12 questões no total.** A "Prova da semana", de 10, repetia quase tudo. Agora são 31, ainda pouco.
+5. **O jogo tinha 12 questões no total.** A "Prova da semana", de 10, repetia quase tudo. Agora são 64, em 4 fases.
 6. **Prova da semana e treino só apareciam na fase atual.** Agora aparecem se qualquer fase foi concluída, e só com assunto já visto.
-7. **Aberto:** de 01/04 a 10/04, a regra manda espalhar os itens fracos. Hoje tudo o que passaria de 10/04 cai no dia 10/04.
+7. **Tudo o que passava de 10/04 caía no próprio dia 10/04.** Agora se espalha de 01/04 a 10/04.
 
 ## As 5 de maior impacto
 

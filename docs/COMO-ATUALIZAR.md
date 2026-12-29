@@ -14,6 +14,7 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 | `site/js/treino.js` | Geradores de questão sem fim (`M.GERA`) | Quando o tema permitir gerar |
 | `site/js/aulas.js` | Os 4 jeitos de explicar cada tema (`AULAS`) | Todo tema novo ganha os seus |
 | `site/js/dominio.js`, `professor.js`, `laboratorio.js` | Medição, escolha do jeito e peças que se mexem | Só para corrigir ou criar peça nova |
+| `site/js/pecas.js` | Alavanca, muro com portas e alvo da tecla E, prontos | Ao construir a fase |
 | `site/js/motor.js`, `arena.js`, `bancada.js`, `progresso.js`, `inicio.js` | A base do jogo | Só para corrigir erro ou somar recurso |
 
 ## Fase nova
@@ -21,20 +22,20 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 1. Copie `docs/fase-modelo.js` para `site/js/fase-<id>.js`.
 2. Crie `site/js/questoes-<id>.js`, no formato de `site/js/questoes-e1.js`, com `fase:'<id>'` em cada questão. O chefe precisa de pelo menos 7 questões da fase.
 3. Em `site/js/plano.js`, some uma linha em `FASES` com `id`, `disc`, `nome`, `poderes` (número) e `arq`.
-4. Em `site/index.html`, some `<script src="js/questoes-<id>.js"></script>` depois de `questoes-e4.js`. Só isso.
+4. Em `site/index.html`, some `<script src="js/questoes-<id>.js"></script>` depois de `questoes-g3-logica.js`. Só isso.
    Em `FASE`, preencha `temas`: o tema de cada poder. É ele que a tecla N explica.
 5. A fase pode nascer com 1 poder e ganhar outro a cada dia. Aumente `FASE.poderes` e o número em `FASES` juntos.
 
 ## Questão
 
 Campos: `id`, `fase`, `tema`, `tab` (nomes em `TABELAS`), `codigo`, `p`, `alt` (5), `c` (índice da certa), `porque` (5), `fixa:1` quando as opções são números em ordem.
-Campo `mao`, para o "Fazer na mão": `{t:'filtro',tab,op:'AND'|'OR',c:[{txt,col,f}]}`, `{t:'par',e,ek,en,d,dk,dv,tipo:'LEFT'|'INNER'}` ou `{t:'grupo',tab,col,ord,tira}`. Conta: `{t:'conta',k:'media'|'mediana'|'moda'|'dp',v:[...]}` ou `{t:'conta',passos:[{q,r,d}],rec:[3 passos]}`, em que `r` é o número certo e `d` a dica. Serve para probabilidade, juros e o que mais tiver conta. Método novo: some em `site/js/bancada.js`.
+Campo `mao`, para o "Fazer na mão": `{t:'filtro',tab,op:'AND'|'OR',c:[{txt,col,f}]}`, `{t:'par',e,ek,en,d,dk,dv,tipo:'LEFT'|'INNER'}` ou `{t:'grupo',tab,col,ord,tira}`. Conta: `{t:'conta',k:'media'|'mediana'|'moda'|'dp',v:[...]}` ou `{t:'conta',passos:[{q,r,d}],rec:[3 passos]}`, em que `r` é o número certo e `d` a dica. Serve para probabilidade, juros e o que mais tiver conta. Tabela-verdade: `{t:'verdade',c:[['P e Q',(p,q)=>p&&q],...],fim}`. Método novo: some em `site/js/bancada.js`.
 
 Campos de aprendizagem:
 - `nv`: degrau de leitura, de 1 a 5. A partir do 3, o caso vai em `ctx` e o comando em `p`.
 - `par`: grupo de assuntos fáceis de confundir (lista em `PARES`, em `dominio.js`).
 - `dif`, `fonte`, `orig`: dificuldade, link e origem.
-- Fora do SQL, a conferência automática é obrigatória: `calc` (expressão que dá a resposta certa) ou `vf` (5 expressões, uma por alternativa), com os dados em `vars`. Em SQL: `sql`, `vfsql` ou `filtros`.
+- Fora do SQL, a conferência automática é obrigatória: `calc` (expressão que dá a resposta certa) ou `vf` (5 expressões, uma por alternativa), com os dados em `vars`. Em SQL: `sql`, `vfsql` ou `filtros`. Em lógica, `vf` usa `sempre`, `sempre3`, `igual`, `nega` e `negaT`, que testam todos os casos.
 
 ## Tema novo
 
@@ -57,6 +58,8 @@ As falas são áudios gravados (Kokoro, voz Dora), em `site/voz/`, uma frase por
 - Texto que cita tecla: some a versão de toque em `M.toqueTexto`, em `motor.js`. "(E)", "(B)" e "(Esc)" somem sozinhos dos botões no celular.
 - Fase nova: paredes criadas com `solido()` já desviam a câmera.
 - O jogo é instalável e abre sem internet (`site/sw.js`). Página e código vêm da rede primeiro, então publicar basta. Bibliotecas ficam em `site/lib/` (three e sql.js, MIT; Baloo 2, OFL).
+
+Peças do laboratório (`lab.w`): `regua`, `filtro`, `juncao`, `pilha`, `urna` (chance), `grade` (condicional), `portoes` (em sequência) e `logica` (vira P e Q).
 
 ## Nunca
 

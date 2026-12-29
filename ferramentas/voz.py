@@ -18,7 +18,7 @@ UF = {'BH': 'Belo Horizonte', 'SP': 'São Paulo', 'RJ': 'Rio de Janeiro', 'MG': 
 INGLES = {'WHERE': 'wˈɛɹ', 'LEFT JOIN': 'lˈɛft ʤˈɔɪn', 'INNER JOIN': 'ˈɪnɚ ʤˈɔɪn', 'JOIN': 'ʤˈɔɪn', 'LEFT': 'lˈɛft', 'INNER': 'ˈɪnɚ',
           'GROUP BY': 'ɡɾˈup bˈaɪ', 'ORDER BY': 'ˈɔɹdɚ bˈaɪ', 'COUNT': 'kˈaʊnt', 'AND': 'ˈænd', 'OR': 'ˈɔɹ', 'DISTINCT': 'dɪstˈɪŋkt',
           'HAVING': 'hˈævɪŋ', 'SELECT': 'səlˈɛkt', 'FROM': 'fɹˈʌm', 'Bug': 'bˈʌɡ'}
-TROCAS = [(r'(\d)\.(\d{3})\b', r'\1\2'), (r'(\d),0(\d)', r'\1 vírgula zero \2'), (r'(\d),(\d)', r'\1 vírgula \2'), (r'÷', ' dividido por '), (r'×', ' vezes '), (r'\b(FALSA|EXCETO)\b', lambda m: m[1].lower()), (r'sinal <>', 'sinal de menor e maior'), (r'<>', ' diferente de '), (r'>=', ' maior ou igual a '), (r'<=', ' menor ou igual a '), (r'=', ' igual a '), (r'<', ' menor que '),
+TROCAS = [(r'(\d)\.(\d{3})\b', r'\1\2'), (r'(\d),0(\d)', r'\1 vírgula zero \2'), (r'(\d),(\d)', r'\1 vírgula \2'), (r'(\d+)/(\d+)', r'\1 em \2'), (r'%', ' por cento'), (r'−', ' menos '), (r'÷', ' dividido por '), (r'×', ' vezes '), (r'\b(FALSA|EXCETO)\b', lambda m: m[1].lower()), (r'sinal <>', 'sinal de menor e maior'), (r'<>', ' diferente de '), (r'>=', ' maior ou igual a '), (r'<=', ' menor ou igual a '), (r'=', ' igual a '), (r'<', ' menor que '),
           (r'>', ' maior que '), (r'\+', ' mais '), (r'W, A, S, D', 'dáblio, á, ésse, dê'), (r'aperte E\b', 'aperte a tecla é'), (r'(tecla|botão) E\b', r'\1 é'),
           (r'\b(do|de|no) (RJ)\b', 'do Rio de Janeiro'), (r'\bdo (SP|BH|MG)\b', r'de \1'), (r'\b(\w+)_id\b', r'\1 i dê'), (r'\b[Ii]ds\b', 'i dês'), (r'\b[Ii]d\b', 'i dê'),
           (r'\buf\b|\bUF\b', 'u éfe'), (r'\bNULL\b', 'nulo'), (r'\bASC\b', 'ásqui'), (r'\bDESC\b', 'désqui'), (r'\bSQL\b', 'ésse quê éle'), (r'\bTED\b', 'téd'),

@@ -4,7 +4,7 @@
 (()=>{
 const PESO={S:1,D:.6,K:.25,A:.3,E:0,L:0};
 /* assuntos fáceis de confundir. Questão com o campo "par" entra no mesmo grupo */
-window.PARES={'inner-left':'INNER JOIN x LEFT JOIN','and-or':'AND x OR','media-mediana':'média x mediana','soma-mult':'somar x multiplicar','desvio-variancia':'desvio padrão x variância'};
+window.PARES={'inner-left':'INNER JOIN x LEFT JOIN','and-or':'AND x OR','media-mediana':'média x mediana','soma-mult':'somar x multiplicar','desvio-variancia':'desvio padrão x variância','inversao':'P(A | B) x P(B | A)','soma-produto':'somar x multiplicar chances','reciproca':'virar x virar e negar','demorgan':'negar E x negar OU'};
 /* começa do que já existia no progresso antigo, sem apagar nada: acerto antigo vale como "dúvida", porque ninguém perguntou a confiança */
 function antigo(tema){let h='',n=0;for(const q of QUESTOES)if(q.tema===tema){const s=M.save.q[q.id];if(s){h+='D'.repeat(Math.min(3,s.ok||0))+'E'.repeat(Math.min(3,(s.tot||0)-(s.ok||0)));n+=s.tot||0}}const t=M.save.tr?.[tema];if(t){h+='D'.repeat(Math.min(3,t.ok))+'E'.repeat(Math.min(3,t.tot-t.ok));n+=t.tot}return{tot:n,h:h.slice(-12),dias:[],sit:[],ts:0,j:{}}}
 const le=tema=>M.save.dm?.[tema]||antigo(tema);
