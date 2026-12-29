@@ -4,9 +4,7 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Ensino (29/12, 16h):
-- [x] fases `e4-prob` e `g3-logica`, 33 questões, fila de abril espalhada
-- [ ] gravar as vozes novas (918 frases, já em andamento)
+Nada em andamento.
 
 **Avisos para o próximo:** fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
