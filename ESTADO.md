@@ -30,5 +30,6 @@ Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe p
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 29/12: voz do Bip gravada (Kokoro, Dora), igual em todo navegador, em `site/voz/`. Fala nova: ver "Voz do Bip" em `docs/COMO-ATUALIZAR.md`. Ícone do navegador em `site/icone.svg`.
 - 29/12: voz do Bip. No site, o jogo escolhe a melhor voz feminina pt-BR do navegador (`M.escolheVoz`). A mais natural é a Francisca, no Edge.
 - 29/12: jogo criado. Fase E1 SQL básico completa, progresso, testes e publicação automática.

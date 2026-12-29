@@ -16,7 +16,7 @@ const MAO={
 'E1.08b-102':{t:'grupo',tab:'vendas',col:0,ord:'DESC'},
 'E1.08b-103':{t:'grupo',tab:'vendas',col:0,ord:'ASC',tira:'Sul'}};
 window.MAO=MAO;/* questão nova pode trazer o próprio método no campo mao */const mao=q=>q&&(q.mao||MAO[q.id]);
-const RECEITA=m=>m.t==='filtro'?(m.op==='OR'?['Marque quem cumpre a 1ª regra.','Marque também quem cumpre a 2ª.','Conte os marcados, uma vez cada.']:m.c.length>1?['Risque quem falha na 1ª regra.','Do que sobrou, risque quem falha na 2ª.','Conte o que sobrou.']:['Leia a regra.','Risque quem falha.','O que sobrou é a resposta.'])
+const RECEITA=M.receita=m=>m.t==='filtro'?(m.op==='OR'?['Marque quem cumpre a 1ª regra.','Marque também quem cumpre a 2ª.','Conte os marcados, uma vez cada.']:m.c.length>1?['Risque quem falha na 1ª regra.','Do que sobrou, risque quem falha na 2ª.','Conte o que sobrou.']:['Leia a regra.','Risque quem falha.','O que sobrou é a resposta.'])
  :m.t==='par'?['Vá linha por linha na tabela da esquerda.','Cada par que achar vale 1 linha.',m.tipo==='LEFT'?'Não achou par? Vale 1 linha com NULL.':'Não achou par? Não vale nada.']
  :[m.tira?'Risque o que o WHERE tira.':'Escreva cada nome uma vez só.','Faça um risquinho por linha, no nome dela.',m.ord?(m.ord==='ASC'?'ASC: o menor vem primeiro.':'DESC: o maior vem primeiro.'):'Cada nome vira 1 linha.'];
 const ORDEM=[['FROM',/\bFROM\b/],['JOIN',/\bJOIN\b/],['WHERE',/\bWHERE\b/],['GROUP BY',/\bGROUP BY\b/],['SELECT',/\bSELECT\b/],['ORDER BY',/\bORDER BY\b/]];

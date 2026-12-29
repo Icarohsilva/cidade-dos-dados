@@ -82,11 +82,23 @@ try{speechSynthesis.getVoices()}catch(e){}
 let falas=[];function navegador(s,acaba,eu){speechSynthesis.cancel();const v=M.escolheVoz(speechSynthesis.getVoices()),ps=s.split(/(?<=[.!?;:])\s+/).filter(p=>p.trim());if(!ps.length)ps.push(s);
  falas=ps.map((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=1.05;if(v)u.voice=v;if(i===ps.length-1)u.onend=acaba;
   u.onerror=e=>{if(eu!==vez||!v||ruins.has(v.name)||!/network|synthesis|unavailable/.test(e.error))return;ruins.add(v.name);navegador(ps.slice(i).join(' '),acaba,eu)};return u});falas.forEach(u=>speechSynthesis.speak(u))}
-let vez=0;function diz(t,fim){const eu=++vez,acaba=()=>{if(eu===vez)fim?.()};if(!vozOn)return false;const s=t.replace(/<[^>]+>/g,'').replace(/=/g,' igual a ').replace(/\bNULL\b/g,'nâl').replace(/\bBH\b/g,'Bê Agá').replace(/\bSP\b/g,'São Paulo').replace(/\bAND\b/g,'énd').replace(/\bOR\b/g,'ór').replace(/\bWHERE\b/g,'uér').replace(/\bJOIN\b/g,'djóin').replace(/\bINNER\b/g,'íner').replace(/\bLEFT\b/g,'léft').replace(/\bGROUP BY\b/g,'grúp bai').replace(/\bORDER BY\b/g,'órder bai').replace(/\bCOUNT\b/g,'cáunt').replace(/\bASC\b/g,'asc').replace(/\bDESC\b/g,'desc').replace(/\bSQL\b/g,'ésse quê éle');
+// Voz gravada: cada frase é um mp3 em site/voz, e VOZES (voz/lista.js) diz quais existem. Falta alguma? A fala inteira vai para a voz do navegador.
+const chave=M.chaveVoz=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const temVoz=s=>!!window.VOZES?.has(chave(s));
+M.frases=t=>t.split(/(?<=[.!?;:])\s+/).map(x=>x.trim()).filter(Boolean);
+/* frase inteira primeiro; se não existe, tenta em pedaços, nas vírgulas */
+M.partes=t=>M.frases(t).flatMap(f=>temVoz(f)?[f]:f.split(/(?<=,)\s+/));
+const sons=new Map(),busca=s=>{const k=chave(s);if(!sons.has(k)){const p=fetch('voz/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b));p.catch(()=>sons.delete(k));sons.set(k,p)}return sons.get(k)};
+let tocando=[];const paraVoz=()=>{tocando.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});tocando=[]};
+async function gravada(ps,acaba,eu){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const bs=await Promise.all(ps.map(busca));if(eu!==vez)return;let t=ac.currentTime+.03;
+ tocando=bs.map((b,i)=>{const x=ac.createBufferSource();x.buffer=b;x.connect(ac.destination);x.start(t);t+=b.duration+(/,$/.test(ps[i])?.05:/:$/.test(ps[i])?.14:.26);return x});tocando[tocando.length-1].onended=acaba}
+const semSigla=t=>t.replace(/<>/g,' diferente de ').replace(/>=/g,' maior ou igual a ').replace(/<=/g,' menor ou igual a ').replace(/=/g,' igual a ').replace(/</g,' menor que ').replace(/>/g,' maior que ').replace(/['"*()]/g,' ').replace(/\bBH\b/g,'Belo Horizonte').replace(/\bSP\b/g,'São Paulo').replace(/\bRJ\b/g,'Rio de Janeiro').replace(/\bMG\b/g,'Minas Gerais').replace(/\bNULL\b/g,'nulo').replace(/\b(WHERE|INNER|LEFT|JOIN|GROUP|ORDER|BY|COUNT|DISTINCT|HAVING|SELECT|FROM|AND|OR|NÃO|TODOS|INCORRETA)\b/g,x=>x.toLowerCase()).replace(/_/g,' ').replace(/\s+/g,' ').trim();
+let vez=0;function diz(t,fim){const eu=++vez,acaba=()=>{if(eu===vez)fim?.()};paraVoz();try{speechSynthesis.cancel()}catch(e){}if(!vozOn)return false;const s=semSigla(t);
  if(tts){tts.speak(s,{language:'pt-BR',voice:'rounded',rate:1.12}).then(acaba,e=>{if(e?.code==='not_granted')tts=null});return true}
- try{navegador(s,acaba,eu);return true}catch(e){}}
-M.calaVoz=()=>{vez++;try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
-M.fala=(...l)=>{fila=l.slice();prox()};
+ const reserva=()=>{if(eu===vez)try{navegador(s,acaba,eu)}catch(e){}},ps=M.partes(t);M.ouviu?.(t,ps.filter(p=>!temVoz(p)));
+ if(ps.length&&ps.every(temVoz))gravada(ps,acaba,eu).catch(reserva);else reserva();return true}
+M.calaVoz=()=>{vez++;paraVoz();try{tts?.stop?.()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
+M.fala=(...l)=>{fila=l.slice();prox();if(ac&&vozOn)fila.forEach(t=>M.partes(t).filter(temVoz).forEach(p=>busca(p).catch(()=>{})))};
 function prox(){const t=fila.shift();if(t==null)return;ultima=t;$('fala').textContent=t;$('bip').hidden=false;falando=1.6+t.length*.062;const n=t;if(diz(t,()=>{if(ultima===n)falando=Math.min(falando,.45)}))falando=3.5+t.length*.1}
 M.calaFila=()=>{fila=[];falando=0;$('bip').hidden=true;M.calaVoz()};
 M.repete=()=>{if(M.lerPergunta)return M.lerPergunta();if(ultima){diz(ultima);$('bip').hidden=false;falando=3+ultima.length*.05}};M.diz=diz;

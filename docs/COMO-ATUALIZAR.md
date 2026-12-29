@@ -27,6 +27,15 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 Campos: `id`, `fase`, `tema`, `tab` (nomes em `TABELAS`), `codigo`, `p`, `alt` (5), `c` (índice da certa), `porque` (5), `fixa:1` quando as opções são números em ordem.
 Campo `mao`, para o "Fazer na mão": `{t:'filtro',tab,op:'AND'|'OR',c:[{txt,col,f}]}`, `{t:'par',e,ek,en,d,dk,dv,tipo:'LEFT'|'INNER'}` ou `{t:'grupo',tab,col,ord,tira}`. Método novo: some em `site/js/bancada.js`.
 
+## Voz do Bip
+
+As falas são áudios gravados (Kokoro, voz Dora), em `site/voz/`, uma frase por arquivo. Frase nova sem áudio sai na voz do navegador, e o `npm run teste` avisa quais faltam.
+
+- Mudou ou criou fala, questão ou explicação: siga o topo de `ferramentas/voz.py`. Ele grava só o que falta (cerca de 1,5 segundo por frase).
+- Texto montado na hora (com nome ou número) entra em `montadas()`, em `testes/falas.mjs`.
+- Pronúncia errada: ajuste `TROCAS` ou `INGLES` no gerador. Nunca mude o texto da tela por causa da voz.
+- Sem acesso ao modelo na sessão? Publique assim mesmo e anote em `ESTADO.md`.
+
 ## Nunca
 
 - Mudar ou reaproveitar `id` de questão ou de fase.
