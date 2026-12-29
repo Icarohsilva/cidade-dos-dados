@@ -12,6 +12,7 @@ O jogo é 3D, de ação: https://icarohsilva.github.io/cidade-dos-dados/. O pers
 - Depois, um arquivo por semana do plano: `pacote-S02.json`, `pacote-S03.json`... Simulados: `simulado-1.json`.
 - Tamanho: cerca de 45 itens, somando o foco da semana, o bloco de português (G1) e o de inglês (G2).
 - Todo subtópico tem o campo `dia`: `seg`, `ter`, `qua` (um poder por dia), `qui` (questões do chefe, pelo menos 7), `sex` (português e inglês). Sábado e domingo não recebem conteúdo novo.
+- Todo tema novo traz também o material da prova de domingo: 5 ou 6 afirmativas verdadeiras e falsas, com o porquê e a conferência, e pelo menos 1 caso guardado, em outra situação. Formato em `docs/COMO-ATUALIZAR.md`, "Prova de domingo".
 - Todo subtópico tem pelo menos 3 itens, e pelo menos 1 deles é de mexer (qualquer tipo que não seja `multipla`).
 
 ## IDs

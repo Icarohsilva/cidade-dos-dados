@@ -24,7 +24,7 @@ TROCAS = [(r'(\d)\.(\d{3})\b', r'\1\2'), (r'(\d),0(\d)', r'\1 vírgula zero \2')
           (r'\buf\b|\bUF\b', 'u éfe'), (r'\bNULL\b', 'nulo'), (r'\bASC\b', 'ásqui'), (r'\bDESC\b', 'désqui'), (r'\bSQL\b', 'ésse quê éle'), (r'\bTED\b', 'téd'),
           (r'\bpix\b', 'Pix'), (r'Raio-X', 'raio xis'), (r'Bug-Mor', 'Bug Mor'), (r'1ª', 'primeira'), (r'2ª', 'segunda'), (r'3ª', 'terceira'),
           (r'\bNÃO\b', 'não'), (r'\bTODOS\b', 'todos'), (r'\bINCORRETA\b', 'incorreta'), (r'(Letra|letra) A\b', r'\1 á'), (r'(Letra|letra) B\b', r'\1 bê'),
-          (r'(Letra|letra) C\b', r'\1 cê'), (r'(Letra|letra) D\b', r'\1 dê'), (r'(Letra|letra) E\b', r'\1 é'), (r'''['"“”*()]''', ' ')]
+          (r'(Letra|letra) C\b', r'\1 cê'), (r'(Letra|letra) D\b', r'\1 dê'), (r'(Letra|letra) E\b', r'\1 é'), (r' – ', ', '), (r'\bV\b', 'verdadeiro'), (r'\bF\b', 'falso'), (r'\bIII\b', 'três'), (r'\bII\b', 'dois'), (r'\bI\b', 'um'), (r'''['"“”*()]''', ' ')]
 FEM = r'linhas?|vendas?|notas?|lojas?|tabelas?|regras?|quest(?:ão|ões)|consultas?|vezes|vez|letras?|caixas?'
 
 

@@ -22,5 +22,5 @@ window.SEMANAS=[
 ['2027-03-29','Revisão misturada e discursivas','Simulado 3: completo, 90 questões'],
 ['2027-04-05','Revisão leve, nada novo','Local de prova em 05/04. Prova no domingo, 11/04']];
 // o que o Claude constrói em cada dia da semana (a partir da semana 2)
-window.OBRA=['Poder 1 da fase nova','Poder 2 da fase nova','Poder 3 da fase nova','Chefe da fase e questões','Português e inglês da semana','Prova da semana','Dia leve: só lembrar'];
-window.OBRA_DIA={'2026-12-29':'Montar o projeto e treinar JOIN','2026-12-30':'HAVING e DISTINCT','2026-12-31':'Português: o trilho da crase','2027-01-01':'Inglês: o capitão','2027-01-02':'Prova da semana','2027-01-03':'Dia leve: só lembrar'};
+window.OBRA=['Poder 1 da fase nova','Poder 2 da fase nova','Poder 3 da fase nova','Chefe da fase e questões','Português e inglês da semana','Reforço dos erros da semana','Prova da semana'];
+window.OBRA_DIA={'2026-12-29':'Montar o projeto e treinar JOIN','2026-12-30':'HAVING e DISTINCT','2026-12-31':'Português: o trilho da crase','2027-01-01':'Inglês: o capitão','2027-01-02':'Reforço dos erros da semana','2027-01-03':'Prova da semana'};

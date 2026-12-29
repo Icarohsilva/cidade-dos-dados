@@ -36,7 +36,7 @@ Eu autorizo commit e push direto na `main` **deste** repositório. Se a sua sess
 **"hoje"** (às vezes com o resumo do meu progresso colado):
 1. Leia o resumo, se veio. Sem ele, siga com o plano e me lembre do botão "Copiar o hoje", no Meu dia.
 2. Edital: abra https://conhecimento.fgv.br/concursos/bcb26/auditor e faça uma busca de notícia. No máximo 3 consultas.
-3. Obra do dia: **uma coisa só**, a de `OBRA_DIA` ou `OBRA`, em `site/js/plano.js`. Segunda a quarta, um poder novo já jogável. Quinta, chefe e questões. Sexta, um minijogo de português e um de inglês. Sábado, prova da semana e reforço dos erros. Domingo, só missões leves.
+3. Obra do dia: **uma coisa só**, a de `OBRA_DIA` ou `OBRA`, em `site/js/plano.js`. Segunda a quarta, um poder novo já jogável. Quinta, chefe e questões. Sexta, um minijogo de português e um de inglês. Sábado, reforço dos erros. Domingo, só a prova da semana, que o jogo monta sozinho (`site/js/prova.js`).
 4. Uma surpresa pequena, de tipo diferente dos últimos 7 dias (veja `ESTADO.md`): segredo escondido, evento do dia, visual, mecânica maluca, recorde, bicho que segue o jogador, piada do Bip.
 5. Troque `site/js/hoje.js`: 4 blocos de 30 minutos, e pelo menos um ataca meu ponto fraco.
 6. Teste, envie e me responda em até 6 linhas: o que chegou, por onde começo, o que mudou no edital, se estou no ritmo.

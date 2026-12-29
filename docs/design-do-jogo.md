@@ -58,7 +58,7 @@ Eu abro o link, clico em Jogar e aprendo ali dentro. Considere que não sei nada
 
 **Provas dentro do jogo:**
 - **Lembrar hoje:** revisão do que venceu. Aparece no menu.
-- **Prova da semana:** 10 questões no começo, 20 a partir da semana 5, sem dica e com resultado no fim.
+- **Prova da semana, no domingo:** tudo o que já foi estudado, de 10 a 20 questões, sem dica, com relógio e resultado no fim. Formato diferente do treino: afirmativas I, II e III, verdadeiro ou falso, casos guardados e contas novas.
 - **Prova do mês:** 45 questões misturando todos os distritos feitos, com relógio. Fim de janeiro, de fevereiro e de março.
 
 ## Regras de aprendizagem

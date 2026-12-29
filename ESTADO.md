@@ -5,8 +5,8 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 ## Fazendo agora
 
 Prova de domingo (29/12, 17h):
-- [ ] prova com afirmativas I/II/III, V/F, casos inéditos e relógio (`site/js/prova.js`, `frases.js`)
-- [ ] cobertura do edital por tópico (`site/js/edital.js`, aba Edital)
+- [x] prova com afirmativas I/II/III, V/F, casos inéditos e relógio (`site/js/prova.js`, `frases.js`)
+- [x] cobertura do edital por tópico (`site/js/edital.js`, aba Edital)
 - [ ] vozes, testes e publicação
 
 **Avisos para o próximo:** fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.

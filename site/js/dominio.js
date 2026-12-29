@@ -24,7 +24,7 @@ M.dominio=()=>[...new Set(QUESTOES.map(q=>q.tema))].map(k=>({k,...M.nivelTema(k)
 /* dificuldade do treino: sobe quando eu firmo e DESCE quando eu tropeço */
 M.nivelTreino=tema=>{if(M.treinoFacil)return-1;const x=le(tema),n=M.notaTema(tema);if(n==null)return 0;const base=Math.min(3,x.tot/8|0);return n<.45?0:n<.7?Math.min(1,base):base};
 /* questões que eu já posso ver: de fase com todos os poderes ganhos, ou que já respondi, ou da fase em que estou */
-M.liberadas=()=>{const f=new Set(FASES.filter(x=>M.prog(x.id)>=x.poderes).map(x=>x.id));if(!f.size)f.add(window.FASE?.id);return QUESTOES.filter(q=>f.has(q.fase)||M.save.q[q.id])};
+M.liberadas=()=>{const f=new Set(FASES.filter(x=>M.prog(x.id)>=x.poderes).map(x=>x.id));if(!f.size)f.add(window.FASE?.id);return QUESTOES.filter(q=>q.prova?!!M.save.q[q.id]:f.has(q.fase)||M.save.q[q.id])};
 M.temaLiberado=t=>{const q=QUESTOES.filter(q=>q.tema===t);return!q.length||q.some(x=>M.liberadas().includes(x))};
 /* ---- leitura: degrau 1 (curtinho) a 5 (texto longo, no estilo da prova) ---- */
 M.DEGRAUS=['','Frase curta','Situação curta','Enunciado médio','Texto longo','Estilo da prova'];

@@ -14,6 +14,8 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 | `site/js/treino.js` | Geradores de questão sem fim (`M.GERA`) | Quando o tema permitir gerar |
 | `site/js/aulas.js` | Os 4 jeitos de explicar cada tema (`AULAS`) | Todo tema novo ganha os seus |
 | `site/js/dominio.js`, `professor.js`, `laboratorio.js` | Medição, escolha do jeito e peças que se mexem | Só para corrigir ou criar peça nova |
+| `site/js/prova.js`, `frases.js`, `questoes-prova.js` | A prova de domingo | Todo tema novo traz frases e um caso guardado |
+| `site/js/edital.js` | Os 117 tópicos e a semana de cada um | Quando um tópico fica completo ou muda de semana |
 | `site/js/pecas.js` | Alavanca, muro com portas e alvo da tecla E, prontos | Ao construir a fase |
 | `site/js/motor.js`, `arena.js`, `bancada.js`, `progresso.js`, `inicio.js` | A base do jogo | Só para corrigir erro ou somar recurso |
 
@@ -41,6 +43,21 @@ Campos de aprendizagem:
 
 1. Quatro jeitos em `AULAS[tema]`: `demo`, `simples`, `dia`, `empresa`. Cada um pede uma **ação**, e `ok` diz quando ela foi feita. Não pode começar pronto.
 2. Um gerador em `M.GERA[tema]`, com o campo `mao`. Sem gerador não há desafio depois da aula.
+3. O material da prova de domingo, abaixo.
+
+## Prova de domingo
+
+`site/js/prova.js` monta a prova sozinho, com todo assunto já estudado: 10 a 20 questões, 200 segundos cada (o ritmo de 90 questões em 5 horas). Abre no domingo e aceita atraso até quarta. Vale só a primeira nota da semana, em `save.pv`. Dá para parar e continuar no mesmo aparelho.
+
+Cada tema precisa de:
+- **Frases** em `site/js/frases.js`: 4 ou mais, verdadeiras e falsas, cada uma com o porquê e uma conferência que o teste executa. Viram questões de "I, II e III" e de "V ou F". O tema também entra em um grupo de `GRUPOS`.
+- **Casos guardados** em `site/js/questoes-prova.js`, com `prova:1`. Não aparecem no chefe nem no treino antes da prova.
+
+Estilo da FGV, sem copiar questão. As provas reservadas do `CLAUDE.md` continuam fechadas.
+
+## Cobertura do edital
+
+`site/js/edital.js` lista os 117 tópicos do Anexo I e a semana de cada um. O teste falha se algum sumir. Um tópico fica "começado" sozinho, quando nasce a primeira questão com o ID dele. Só ponha em `EDITAL_COMPLETO` quando **tudo** o que o edital lista no tópico estiver no jogo.
 
 ## Voz do Bip
 
@@ -72,7 +89,7 @@ Peças do laboratório (`lab.w`): `regua`, `filtro`, `juncao`, `pilha`, `urna` (
 ## Nunca
 
 - Mudar ou reaproveitar `id` de questão ou de fase.
-- Apagar ou renomear campos do progresso (`cidade-dos-dados-v1`, no navegador): `fase`, `f`, `q`, `tr`, `d`, `hat`, `z`, `ts`, `v`, `dm` (domínio), `lei` (leitura), `cfg` (voz).
+- Apagar ou renomear campos do progresso (`cidade-dos-dados-v1`, no navegador): `fase`, `f`, `q`, `tr`, `d`, `hat`, `z`, `ts`, `v`, `dm` (domínio), `pv` (provas de domingo), `lei` (leitura), `cfg` (voz).
 - Enviar para a `main` sem `npm run teste` passar.
 
 ## Testar
