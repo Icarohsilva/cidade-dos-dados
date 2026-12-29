@@ -17,10 +17,15 @@ const salvaAqui=M.salva;M.salva=()=>{salvaAqui();agenda()};
 const agenda=()=>{if(!conta||relogio)return;relogio=setTimeout(()=>{relogio=0;sincroniza()},Math.max(4000,20000-(Date.now()-ultimo)))};
 const retrato=()=>{const{ts,...s}=M.save;return JSON.stringify(s)};
 async function envia(){for(let i=0;i<4;i++){const r0=retrato();if(r0===enviado)return;const r=await chama('cdd_salva',{p:JSON.parse(JSON.stringify(M.save)),v:versao});versao=r.versao;if(r.ok){enviado=r0;return}M.junta(r.dados);salvaAqui()}}
-function sincroniza(){if(!conta)return Promise.resolve();return indo||(indo=(async()=>{ultimo=Date.now();try{await liga();const{data}=await cli.auth.getSession();if(data.session?.user.id!==conta.id)throw Error(navigator.onLine===false?'rede':'sem_login');
+let ficha='';
+function sincroniza(){if(!conta)return Promise.resolve();return indo||(indo=(async()=>{ultimo=Date.now();try{await liga();const{data}=await cli.auth.getSession();if(data.session?.user.id!==conta.id)throw Error(navigator.onLine===false?'rede':'sem_login');ficha=data.session.access_token;
  if(versao==null){const e=await chama('cdd_eu');if(!e.apelido)throw Error('sem_login');if(e.apelido!==conta.apelido){conta.apelido=e.apelido;poe(QUEM,conta)}if(e.dados){M.junta(e.dados);salvaAqui()}versao=e.versao}
  await envia();estado='ok'}catch(e){estado=ERRO[e.message]||e.message==='sem_login'?e.message:'erro'}finally{indo=null;pinta()}})())}
-addEventListener('online',()=>sincroniza());document.addEventListener('visibilitychange',()=>{if(conta&&document.visibilityState==='hidden')sincroniza()});
+addEventListener('online',()=>sincroniza());
+/* saindo do jogo: envio de uma vez só, com keepalive, que o celular não corta ao fechar. O motor já guardou os segundos jogados, porque ouve antes.
+   Se a resposta se perder, a próxima abertura junta as duas cópias. Acima de 60 mil bytes o keepalive não vale, e vai pelo caminho normal. */
+document.addEventListener('visibilitychange',()=>{if(!conta||document.visibilityState!=='hidden')return;const r0=retrato(),corpo=JSON.stringify({p:M.save,v:versao});if(!ficha||versao==null||indo||new Blob([corpo]).size>60000)return sincroniza();if(r0===enviado)return;
+ fetch(U+'/rest/v1/rpc/cdd_salva',{method:'POST',keepalive:true,headers:{apikey:K,authorization:'Bearer '+ficha,'content-type':'application/json'},body:corpo}).then(r=>r.ok?r.json():null).then(r=>{if(r?.ok&&r.versao>versao){versao=r.versao;enviado=r0}}).catch(()=>{})});
 /* ---------- entrar e trocar de conta ---------- */
 const temProgresso=s=>!!s&&((s.fase||0)>0||Object.keys(s.q||{}).length>0||Object.values(s.f||{}).some(Boolean)||Object.values(s.d||{}).some(d=>(d.s||0)>60||d.f||d.tot));
 const recarrega=()=>{M.salva=()=>{};M.save={v:1,fase:0,q:{},ts:0};location.replace(CASA)};
