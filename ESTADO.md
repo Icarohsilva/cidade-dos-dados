@@ -4,36 +4,31 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Comando "hoje" de 30/12:
-
-- [x] Edital: busca de notícia feita (a página da FGV não abriu na sessão)
-- [x] Obra: HAVING e DISTINCT, poder novo de SQL já jogável
-- [x] Surpresa: capivara escondida que segue o jogador
-- [x] `hoje.js` com 4 blocos
-- [ ] Gravar as falas novas (`ferramentas/voz.py`)
-- [ ] Teste, publicação e diário
+Nada em andamento.
 
 **Avisos para o próximo:** todo tema novo precisa de frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
 ## Próximo passo
 
-Obra de 30/12: HAVING e DISTINCT, como um poder novo de SQL. Ainda não existe pacote em `pacotes/`.
+Obra de 31/12: português, o trilho da crase (G1.14). Fase nova, questões novas e regra conferida em fonte. Ainda não existe pacote em `pacotes/`.
 
 ## Fila
 
-1. Pacote S01: HAVING e DISTINCT (30/12), crase (31/12), inglês com ordens curtas (01/01).
+1. Pacote S01: crase (31/12), inglês com ordens curtas (01/01).
 2. Mais lacunas, uma fase por vez: distribuições e inferência (E4.02 e E4.03), legislação (G4), machine learning (E6), engenharia (E3).
-3. Mais questões por assunto: são 72 (8 só para a prova de domingo), e boa parte tem texto médio ou longo (degraus 3 a 5).
+3. Mais questões por assunto: são 84 (10 só para a prova de domingo), e boa parte tem texto médio ou longo (degraus 3 a 5).
 4. Cobertura: 4 dos 117 tópicos do edital começados, nenhum completo. Até 03/01 deviam ser 7 (faltam G1.14 crase, G2.02 inglês e G3.12 estatística básica, que já é ensinada na fase `e4-media` mas não tem questão com esse ID). Prova do mês, com 45 questões e relógio. Primeira no fim de janeiro.
 5. Pacote S02, antes de 04/01.
 6. Depois: laboratórios de engenharia (E3), BI (E5) e ML (E6), nas semanas deles. Missão que mistura tudo só quando E3 e E5 existirem. Veja `docs/auditoria.md`.
 
 ## Últimas novidades usadas (não repetir o tipo por 7 dias)
 
+- 30/12: segredo escondido e bicho que segue o jogador (capivara, na fase `e1-grupos`).
 - 29/12: treino infinito, evento do dia, visuais por tempo de estudo, bancada com mini banco, fase de estatística, professor que troca de jeito, fases de probabilidade e lógica.
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 30/12: fase `e1-grupos`, DISTINCT e HAVING, com 8 aulas, treino, bancada, 12 questões e falas gravadas. A página da FGV não abriu na sessão; busca de notícia sem retificação. Em sessão com navegador já instalado, use `CHROME=/caminho`.
 - 29/12: prova da semana no domingo (primeira em 03/01), com I/II/III, V ou F, casos guardados, contas novas e relógio de 200 segundos por questão. Aba Edital com os 117 tópicos. Sábado virou reforço dos erros.
 - 29/12: fases de Probabilidade (`e4-prob`) e Lógica (`g3-logica`), com 24 aulas, treino, tabela-verdade na bancada e peças prontas em `pecas.js`. De 31 para 64 questões.
 - 29/12: login (apelido e senha), progresso por conta e ranking da semana. Falta ligar o login do Google no painel do Supabase; o botão aparece sozinho. Ver "Conta e ranking" em `docs/COMO-ATUALIZAR.md`.
