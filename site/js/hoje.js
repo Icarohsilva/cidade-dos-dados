@@ -1,16 +1,13 @@
 // O DIA DE HOJE. É o arquivo que o Claude troca a cada "hoje". Pequeno de propósito.
 // ir: revisao | treino | treino:TEMA | prova | chefe | banco | mao:ID | leitura | aula:TEMA | fase:ID | fora
 window.HOJE={
- data:'2026-12-29',
- titulo:'Dominar o JOIN e estrear a Estatística',
- novidade:'Dois distritos novos: Probabilidade (fraude e alarme) e Lógica (baterias, crachás e fusíveis). Distrito da Estatística (média, mediana e desvio). Errou? O Bip mostra de outro jeito e cria um desafio novo. Não entendeu? Tecla N.',
+ data:'2026-12-30',
+ titulo:'1 assunto novo e 3 reforços',
+ novidade:'Fase DISTINCT e HAVING: a máquina que cospe caixa repetida e as torres que caem inteiras. Tem um bicho escondido no começo dela. Faça os blocos de cima para baixo: o que você já viu volta sozinho em "Lembrar hoje".',
  missoes:[
-  {id:'a',min:30,t:'Refaça na mão o LEFT JOIN que você errou no chefe',ir:'mao:E1.08c-102'},
-  {id:'b',min:30,t:'Treino infinito de JOIN: 2 rodadas',ir:'treino:JOIN'},
-  {id:'c',min:30,t:'Mini banco: rode 5 consultas inventadas por você',ir:'banco'},
-  {id:'d',min:30,t:'Treino infinito misturado: 2 rodadas',ir:'treino'},
-  {id:'e',min:30,t:'Fase nova: média, mediana e desvio',ir:'fase:e4-media'},
-  {id:'f',min:30,t:'Fase nova: lógica, quem quebra a regra?',ir:'fase:g3-logica'},
-  {id:'g',min:30,t:'Fase nova: probabilidade, com a fraude e o alarme',ir:'fase:e4-prob'}],
- edital:{visto:'2026-12-29',t:'Nenhuma retificação no site da FGV.',link:'https://conhecimento.fgv.br/concursos/bcb26/auditor'}
+  {id:'a',min:30,t:'NOVO. Fase DISTINCT e HAVING, até vencer o chefe',ir:'fase:e1-grupos'},
+  {id:'b',min:30,t:'REFORÇO. Desvio padrão: 2 rodadas. Travou? Tecla N',ir:'treino:Desvio padrão'},
+  {id:'c',min:30,t:'REFORÇO. Se então: 2 rodadas, montando a tabela na tecla B',ir:'treino:Se então'},
+  {id:'d',min:30,t:'MISTURA. Treino que puxa os seus pontos fracos: 2 rodadas',ir:'treino'}],
+ edital:{visto:'2026-12-30',t:'Nenhuma notícia de retificação. A página da FGV não abriu hoje para o Claude; confira no link.',link:'https://conhecimento.fgv.br/concursos/bcb26/auditor'}
 };

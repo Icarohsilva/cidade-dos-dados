@@ -31,13 +31,13 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 ## Questão
 
 Campos: `id`, `fase`, `tema`, `tab` (nomes em `TABELAS`), `codigo`, `p`, `alt` (5), `c` (índice da certa), `porque` (5), `fixa:1` quando as opções são números em ordem.
-Campo `mao`, para o "Fazer na mão": `{t:'filtro',tab,op:'AND'|'OR',c:[{txt,col,f}]}`, `{t:'par',e,ek,en,d,dk,dv,tipo:'LEFT'|'INNER'}` ou `{t:'grupo',tab,col,ord,tira}`. Conta: `{t:'conta',k:'media'|'mediana'|'moda'|'dp',v:[...]}` ou `{t:'conta',passos:[{q,r,d}],rec:[3 passos]}`, em que `r` é o número certo e `d` a dica. Serve para probabilidade, juros e o que mais tiver conta. Tabela-verdade: `{t:'verdade',c:[['P e Q',(p,q)=>p&&q],...],fim}`. Método novo: some em `site/js/bancada.js`.
+Campo `mao`, para o "Fazer na mão": `{t:'filtro',tab,op:'AND'|'OR',c:[{txt,col,f}]}`, `{t:'par',e,ek,en,d,dk,dv,tipo:'LEFT'|'INNER'}` ou `{t:'grupo',tab,col,ord,tira}`. O `grupo` aceita também `col2` (junta duas colunas, para o DISTINCT), `corta:{txt,f}` (WHERE por conta: `f` diz quem sai) e `tem:{txt,f}` (HAVING: `f` recebe a contagem e diz quem fica). Conta: `{t:'conta',k:'media'|'mediana'|'moda'|'dp',v:[...]}` ou `{t:'conta',passos:[{q,r,d}],rec:[3 passos]}`, em que `r` é o número certo e `d` a dica. Serve para probabilidade, juros e o que mais tiver conta. Tabela-verdade: `{t:'verdade',c:[['P e Q',(p,q)=>p&&q],...],fim}`. Método novo: some em `site/js/bancada.js`.
 
 Campos de aprendizagem:
 - `nv`: degrau de leitura, de 1 a 5. A partir do 3, o caso vai em `ctx` e o comando em `p`.
 - `par`: grupo de assuntos fáceis de confundir (lista em `PARES`, em `dominio.js`).
 - `dif`, `fonte`, `orig`: dificuldade, link e origem.
-- Fora do SQL, a conferência automática é obrigatória: `calc` (expressão que dá a resposta certa) ou `vf` (5 expressões, uma por alternativa), com os dados em `vars`. Em SQL: `sql`, `vfsql` ou `filtros`. Em lógica, `vf` usa `sempre`, `sempre3`, `igual`, `nega` e `negaT`, que testam todos os casos.
+- Fora do SQL, a conferência automática é obrigatória: `calc` (expressão que dá a resposta certa) ou `vf` (5 expressões, uma por alternativa), com os dados em `vars`. Em SQL: `sql`, `vfsql` ou `filtros`. Vale em qualquer fase. Em lógica, `vf` usa `sempre`, `sempre3`, `igual`, `nega` e `negaT`, que testam todos os casos.
 
 ## Tema novo
 

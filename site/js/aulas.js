@@ -5,6 +5,16 @@ window.JEITOS={demo:'Ver acontecer',simples:'Número pequeno',dia:'Do dia a dia'
 (()=>{
 const troca=n=>s=>s.mexeu.size>=(n||1),deu=(...x)=>s=>x.every(k=>s.usou.has(k));
 window.AULAS={
+'DISTINCT':{
+ demo:{f:['Cinco linhas, com valores repetidos.'],lab:{w:'pilha',itens:['MG','SP','MG','RJ','MG']},t:'Junte os iguais. Quantas linhas sobram?',ok:s=>s.junto,fim:'Sobraram três. O DISTINCT mostra cada valor uma vez.'},
+ simples:{f:['Três linhas iguais: A, A e A.'],lab:{w:'pilha',itens:['A','A','A']},t:'Junte os iguais.',ok:s=>s.junto,fim:'Virou uma linha só. Repetida não conta de novo.'},
+ dia:{f:['A Lia confirmou presença duas vezes. Quantos crachás imprimir?'],lab:{w:'pilha',itens:['Lia','Rui','Lia','Bia']},t:'Junte os iguais e conte os crachás.',ok:s=>s.junto,fim:'Três crachás. É a lista sem repetir nome.'},
+ empresa:{f:['Agora são duas colunas: tela e navegador.','Só é repetida a linha com as duas iguais.'],lab:{w:'pilha',itens:['Login Chrome','Login Edge','Login Chrome','Pix Chrome']},t:'Junte os iguais. O Login vira uma linha ou duas?',ok:s=>s.junto,fim:'Duas, porque o navegador muda. O DISTINCT compara a linha inteira.'}},
+'HAVING':{
+ demo:{f:['Cada cartão já é um grupo, com a contagem pronta.'],lab:{w:'filtro',on:[false],rows:[['Sul','4 vendas'],['Norte','3 vendas'],['Leste','1 venda']],regras:[['HAVING COUNT(*) >= 3',r=>parseInt(r[1])>=3]]},t:'Ligue o HAVING. Quem cai?',ok:s=>s.on[0],fim:'A Leste caiu inteira. O HAVING tira o grupo, não a linha.'},
+ simples:{f:['Dois grupos: A tem 2 linhas e B tem 5.'],lab:{w:'filtro',on:[false],rows:[['A','2'],['B','5']],regras:[['HAVING COUNT(*) > 2',r=>+r[1]>2]]},t:'Ligue a regra: mais que 2.',ok:s=>s.on[0],fim:'O A caiu: 2 não é maior que 2. Cuidado com o sinal.'},
+ dia:{f:['Desconto só para mesa com 6 pessoas ou mais.','Primeiro a mesa se forma. Depois alguém conta.'],lab:{w:'filtro',on:[false],rows:[['Mesa 1','2 pessoas'],['Mesa 2','7 pessoas'],['Mesa 3','6 pessoas']],regras:[['6 ou mais na mesa',r=>parseInt(r[1])>=6]]},t:'Ligue a regra do desconto.',ok:s=>s.on[0],fim:'A regra olha a mesa inteira. Isso é HAVING.'},
+ empresa:{f:['Quero telas com 3 erros ou mais, somando 40 minutos ou mais.'],lab:{w:'filtro',op:'OR',rows:[['Login','4 erros','30 min'],['Pix','3 erros','45 min'],['Extrato','1 erro','60 min'],['Perfil','2 erros','15 min']],regras:[['COUNT(*) >= 3',r=>parseInt(r[1])>=3],['SUM(min) >= 40',r=>parseInt(r[2])>=40]]},t:'Veio tela demais. Deixe só a que cumpre as duas.',ok:s=>s.n===1,fim:'Só o Pix. O HAVING também aceita AND, com COUNT e SUM.'}},
 'Média':{
  demo:{f:['A média é o ponto de apoio que deixa a régua equilibrada.'],lab:{w:'regua',v:[2,4,6,8],mostra:['media'],max:20},t:'Arraste o 8 até o 16. O apoio azul vai atrás.',ok:s=>s.v.includes(16)&&s.media===7,fim:'O total subiu 8. Dividido por 4 blocos, a média subiu 2.'},
  simples:{f:['Dois blocos: um no 2 e outro no 6.','A média é o meio do caminho entre eles: 4.'],lab:{w:'regua',v:[2,6],mostra:['media'],max:12},t:'Mexa nos dois blocos até a média ser 5.',ok:s=>s.media===5&&s.mexeu.size>0,fim:'A soma tem de dar 10, porque 10 dividido por 2 é 5.'},

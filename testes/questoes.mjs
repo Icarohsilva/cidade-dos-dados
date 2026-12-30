@@ -18,7 +18,7 @@ for(const q of w.QUESTOES){
   if(q.calc){const r=f(q.calc),t=typeof r==='string'?r:EST.num(r);if(t.replace(/,0$/,'')!==q.alt[q.c].replace(/,0$/,''))erro(q,`a conta dá ${t}, o gabarito diz ${q.alt[q.c]}`)}
   const vf=q.vf?q.vf.map(e=>!!f(e)):q.vfsql?q.vfsql.map(s=>!!roda(s)[0]?.[0]):null;if(vf&&(vf.length!==5||vf.some((x,i)=>x!==(inv?i!==q.c:i===q.c))))erro(q,'verdadeiro ou falso não bate: '+vf);
   if(q.filtros){const l=q.alt.map(a=>roda(`SELECT nome FROM ${q.filtros} WHERE ${a}`).join(','));if(l.some((x,i)=>(x===q.espera)!==(i===q.c)))erro(q,'filtros: '+l.join(' | '))}
-  if(q.nv>=3&&!q.ctx)erro(q,'degrau 3 ou mais precisa de texto (ctx)');if(q.fase!=='e1-sql'&&!q.calc&&!q.vf)erro(q,'sem conferência automática (calc ou vf)');
+  if(q.nv>=3&&!q.ctx)erro(q,'degrau 3 ou mais precisa de texto (ctx)');if(q.fase!=='e1-sql'&&!q.calc&&!q.vf&&!q.sql&&!q.vfsql)erro(q,'sem conferência automática (calc ou vf)');
   if(q.sql&&String(roda(q.sql)[0]?.[0])!==String(q.espera))erro(q,`SQL deu ${roda(q.sql)[0]?.[0]}, esperava ${q.espera}`);
   if(q.codigo&&/^\s*SELECT/i.test(q.codigo)){const l=roda(q.codigo);if(/linhas/.test(q.p)&&q.fixa&&String(l.length)!==q.alt[q.c])erro(q,`a consulta devolve ${l.length} linhas, o gabarito diz ${q.alt[q.c]}`)}}catch(e){erro(q,'SQL não roda: '+e.message)}
 }

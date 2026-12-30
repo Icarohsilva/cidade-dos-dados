@@ -1,7 +1,19 @@
 // FRASES para as questões de afirmativas (I, II e III) e de verdadeiro ou falso, comuns nas provas da FGV.
 // [texto, é verdadeira?, por quê, conferência]. A conferência roda em testes/questoes.mjs: "S:" é SQL que devolve 1 ou 0; o resto é conta.
-window.GRUPOS={SQL:['WHERE','JOIN','GROUP BY','ORDER BY'],'estatística descritiva':['Média','Mediana','Moda','Desvio padrão'],probabilidade:['Probabilidade','Condicional','Eventos juntos'],'lógica proposicional':['E e OU','Se então','Negação']};
+window.GRUPOS={SQL:['WHERE','JOIN','GROUP BY','ORDER BY','DISTINCT','HAVING'],'estatística descritiva':['Média','Mediana','Moda','Desvio padrão'],probabilidade:['Probabilidade','Condicional','Eventos juntos'],'lógica proposicional':['E e OU','Se então','Negação']};
 window.FRASES={
+DISTINCT:[
+["O DISTINCT retira do resultado as linhas repetidas.",1,"Cada linha diferente aparece uma vez.","S:SELECT COUNT(*)=3 FROM (SELECT DISTINCT uf FROM transf)"],
+["Em SELECT DISTINCT uf, tipo, a repetição é avaliada apenas pela coluna uf.",0,"Vale a linha inteira, com todas as colunas.","S:SELECT COUNT(*)=3 FROM (SELECT DISTINCT uf,tipo FROM transf)"],
+["A expressão COUNT(DISTINCT uf) conta quantos valores diferentes existem na coluna uf.",1,"Os repetidos contam uma vez só.","S:SELECT COUNT(DISTINCT uf)=3 FROM transf"],
+["O DISTINCT apaga da tabela as linhas repetidas.",0,"Ele só muda o resultado. A tabela fica igual.","S:SELECT (SELECT COUNT(*) FROM transf)=(SELECT COUNT(*) FROM (SELECT DISTINCT uf,tipo FROM transf))"],
+["As consultas SELECT DISTINCT uf e SELECT uf com GROUP BY uf devolvem os mesmos valores.",1,"As duas deixam uma linha por valor.","S:SELECT COUNT(*)=0 FROM (SELECT DISTINCT uf FROM transf EXCEPT SELECT uf FROM transf GROUP BY uf)"]],
+HAVING:[
+["O HAVING filtra grupos, e não linhas soltas.",1,"Ele olha o grupo já formado.","S:SELECT COUNT(*)=2 FROM (SELECT loja FROM recibos GROUP BY loja HAVING COUNT(*)>=3)"],
+["O WHERE é avaliado antes do agrupamento, e o HAVING, depois.",1,"Primeiro saem as linhas, depois os grupos.","S:SELECT COUNT(*)=1 FROM (SELECT loja FROM recibos WHERE valor>=10 GROUP BY loja HAVING COUNT(*)>=3)"],
+["O filtro HAVING COUNT(*) >= 3 reduz a contagem dos grupos que permanecem no resultado.",0,"O grupo fica inteiro ou sai inteiro.","S:SELECT (SELECT COUNT(*) FROM recibos WHERE loja='Sul' GROUP BY loja HAVING COUNT(*)>=3)<4"],
+["Os filtros WHERE valor >= 10 e HAVING SUM(valor) >= 10 são equivalentes.",0,"Um olha cada linha. O outro olha a soma do grupo.","S:SELECT (SELECT COUNT(*) FROM recibos WHERE valor>=10 AND loja='Sul')=(SELECT COUNT(*) FROM recibos WHERE loja='Sul' GROUP BY loja HAVING SUM(valor)>=10)"],
+["Uma mesma consulta pode ter WHERE e HAVING.",1,"Cada um filtra em um momento.","S:SELECT COUNT(*)=2 FROM (SELECT loja FROM recibos WHERE valor>5 GROUP BY loja HAVING SUM(valor)>=25)"]],
 WHERE:[
 ["O operador AND devolve apenas as linhas que cumprem todas as condições.",1,"AND exige tudo.","S:SELECT COUNT(*)=2 FROM clientes WHERE cidade='BH' AND idade>=18"],
 ["Trocar AND por OR, nas mesmas condições, nunca reduz a quantidade de linhas.",1,"Quem cumpre as duas também cumpre uma.","S:SELECT (SELECT COUNT(*) FROM clientes WHERE cidade='BH' OR idade>=40)>=(SELECT COUNT(*) FROM clientes WHERE cidade='BH' AND idade>=40)"],

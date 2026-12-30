@@ -1,0 +1,57 @@
+// FASE E1 GRUPOS. DISTINCT: a máquina cospe a caixa repetida. HAVING: a torre inteira cai, e o WHERE tira caixa antes de a torre existir.
+window.FASE={id:'e1-grupos',poderes:['DISTINCT','HAVING'],temas:['DISTINCT','HAVING'],fim:'Você já usa DISTINCT e HAVING.'};
+(()=>{
+const T=window.THREE,{$,P,cena,bloco,solido,ilha,placa,cubo,rnd,sql,acende,resultado,poeLinha,carta,andar,ganha,pinta,entraArena}=M,V=(x,y,z)=>new T.Vector3(x,y,z);
+ilha(-12,12,-20,9,0);ilha(-12,12,-92,-47,0,[0xf28fb1,0xf5a3c0,0xec7ea4],[0x9c4a6a,0x87405c,0x6b6b7a]);
+[[-10,0,5.6],[10.2,0,3],[-10.4,0,-17],[10.4,0,-51],[-10.4,0,-88]].forEach(a=>M.arvore(...a,.9+rnd()*.3));for(let i=0;i<22;i++)M.flor(-10+rnd()*20,0,-18+rnd()*25);
+for(let i=0;i<14;i++){const l=i%2?1:-1,g=new T.Group(),h=2+rnd()*7;for(let k=0;k<h;k++)bloco(g,4,.9,4,[0xffd23f,0x38c6ff,0xff7a2f,0x7ce05a][(i+k)%4],0,k+.5,0);bloco(g,8,4,8,0x86592f,0,-2,0);g.position.set(l*(26+rnd()*22),-4,-rnd()*110);cena.add(g)}
+/* ========== PODER 1: DISTINCT ========== */
+const CU={MG:[0x27a866,'#27a866'],SP:[0xf0573f,'#f0573f'],RJ:[0x2f7df0,'#2f7df0']},MZ=-9,CASA=[[-7,-1],[7,-2],[-9,-6],[9,-7],[-7,-12],[7,-13],[0,-15.5]];
+bloco(cena,3.6,.5,3,0x3a4152,0,.25,MZ);for(const s of[-1,1])bloco(cena,.5,3.4,2.4,0x6b5bd6,s*1.8,1.9,MZ);bloco(cena,4.6,.8,2.6,0x8f7be0,0,3.9,MZ);const luz=bloco(cena,.6,.6,.6,0x7ce05a,0,4.6,MZ,{liso:1,luz:0x7ce05a});solido(-2.1,2.1,0,4.2,MZ-1.4,MZ+1.4);
+const letra=placa(['DISTINCT uf'],4.4,1,{bg:'#1b1430',cor:'#ffe45c',borda:8});letra.position.set(0,3.9,MZ+1.36);cena.add(letra);
+const caixas=TABELAS.transf.rows.map((r,i)=>{const g=[cubo([r[0]],...CU[r[0]],1.3,false),cubo(r,...CU[r[0]],1.3,false)];g.forEach(k=>{k.position.set(CASA[i][0],0,CASA[i][1]);k.visible=false;cena.add(k)});return{r,g,casa:CASA[i],fora:false}});
+const ponte=[0,1,2,3,4].map(i=>{const z=-23.5-i*5,g=new T.Group();bloco(g,3,1,3,0x6b5bd6,0,-.5,0);bloco(g,3,.12,3,0xa695ff,0,0,0);const p=placa(['?'],2.6,1.2,{bg:null,cor:'#1b1430',fonte:.6});p.rotation.x=-Math.PI/2;p.position.y=.08;g.add(p);g.position.set(0,-.06,z);g.visible=false;cena.add(g);const m=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(3,1,3)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));m.position.set(0,-.5,z);cena.add(m);return{g,p,s:solido(-1.5,1.5,-1,0,z-1.5,z+1.5,false)}});
+let f1=false,rod=0,feito1=false,vistos=[];const chave=c=>rod?c.r.join(' '):c.r[0];
+function rodada1(n){rod=n;vistos=[];ponte.forEach(p=>{p.g.visible=false;p.s.on=false});letra.escreve([n?'DISTINCT uf, tipo':'DISTINCT uf']);sql([['SELECT',0],['DISTINCT',1],[n?'uf, tipo':'uf',1],['FROM transf',0]]);acende(0);resultado(n?['uf','tipo']:['uf']);caixas.forEach(c=>{c.fora=false;c.g[1-n].visible=false;const g=c.g[n];g.position.set(c.casa[0],0,c.casa[1]);g.rotation.set(0,0,0);g.visible=true;M.anima(.5,t=>g.scale.setScalar(Math.max(.01,M.mola(t))),()=>g.scale.setScalar(1))})}
+const poe=(i,t,ja)=>{const p=ponte[i];p.p.escreve([t]);p.g.visible=true;p.s.on=true;if(!ja)M.anima(.7,t=>{p.g.position.y=-.06-(1-M.mola(t))*8},()=>p.g.position.y=-.06)};
+function carimba(){const c=caixas.find(k=>k.g[rod]===P.carga),g=P.carga,k=chave(c),novo=!vistos.includes(k);P.carga=null;c.fora=true;g.position.set(0,1,MZ);
+ if(!novo){M.som('errado');M.treme(.25);M.estouro(V(0,3,MZ),0xff5d73,14);luz.material=M.mat(0xff3b3b,{liso:1,luz:0xff3b3b});const l=Math.random()<.5?-1:1;M.anima(1,t=>{g.position.set(l*t*26,1+Math.sin(t*3.14)*11-t*8,MZ);g.rotation.z=t*14},()=>{g.visible=false;luz.material=M.mat(0x7ce05a,{liso:1,luz:0x7ce05a})});return M.fala(rod?'As duas colunas são iguais às de outra linha. Repetida!':'Esse valor já passou. Repetido não vira linha nova.')}
+ vistos.push(k);const n=vistos.length;M.som('bloco');M.estouro(V(0,3,MZ),CU[c.r[0]][0],16);M.anima(.7,t=>{g.position.set(0,1+Math.sin(t*3.14)*6,MZ+(ponte[n-1].g.position.z-MZ)*t);g.scale.setScalar(1-t*.8)},()=>g.visible=false);poe(n-1,k);acende(1,2);poeLinha(rod?c.r:[c.r[0]]);
+ if(!rod&&n===1)M.fala('Valor novo: virou uma linha e um bloco da ponte!');if(rod&&k==='MG TED')M.fala('MG já tinha, mas MG com TED é novidade. Entra!');
+ if(!rod&&n===3){M.modo='cena';M.cine={p:V(13,9,-20),a:V(0,-1,-34)};M.confete(V(0,4,-28),40);M.fala('Sete linhas, só três estados. A ponte ficou curta!','Agora peço duas colunas: uf e tipo. As caixas são as mesmas.');M.depois(6.5,()=>{M.cine=null;M.modo='jogo';rodada1(1)})}
+ if(rod&&n===5){feito1=true;M.confete(V(0,4,-18),60);M.depois(1.3,()=>carta('DISTINCT','A máquina só deixou passar linha diferente. Com uma coluna, deu 3. Com duas, deu 5: ela compara a linha inteira.','SELECT DISTINCT uf, tipo','O DISTINCT vale para todas as colunas do SELECT, e não só para a primeira.',()=>{caixas.forEach(c=>c.g[1].visible=false);ganha(1);sql([]);resultado();M.fala('A ponte está inteira. Atravesse!')}))}}
+/* ========== PODER 2: HAVING ========== */
+const CL={Sul:[0xf0573f,'#f0573f'],Norte:[0x2f7df0,'#2f7df0'],Leste:[0x27a866,'#27a866'],Oeste:[0x8a5cf0,'#8a5cf0']},TZ=-68,som=l=>l.reduce((a,b)=>a+b,0);
+const torres=Object.keys(CL).map((n,i)=>{const g=new T.Group(),x=-9+i*6,vs=TABELAS.recibos.rows.filter(r=>r[0]===n).map(r=>r[1]),cs=vs.map((v,k)=>{const c=cubo([v+''],...CL[n],1.5,false);c.position.y=k*1.5;g.add(c);return{c,v,on:true}});const p=placa([n,'?'],3,1.7,{bg:'#1b1430',cor:'#ffe45c',borda:8});g.add(p);g.position.set(x,0,TZ);cena.add(g);return{n,g,x,cs,p,viva:true,bravo:0}});
+const vals=t=>t.cs.filter(c=>c.on).map(c=>c.v),aW=M.alavanca(0,-56,['WHERE','valor >= 10'],'#c2185b',0xff4f8b,false);
+const conta=v=>v.length,RD=[
+ {h:'COUNT(*) >= 3',m:conta,min:3,r:'COUNT',fala:'Cada torre é uma loja. Derrube as que têm menos de 3 caixas.'},
+ {h:'SUM(valor) >= 40',m:som,min:40,r:'SUM',fala:'Agora vale a soma. Derrube a torre que soma menos de 40.'},
+ {h:'COUNT(*) >= 3',m:conta,min:3,r:'COUNT',w:1,fala:'Agora tem WHERE. Puxe a alavanca rosa antes de mexer nas torres.'}];
+let f2=false,rd=0,puxou=false,livre=false,feito2=false;
+const mostra=t=>{const r=RD[rd],v=vals(t);t.p.escreve([t.n,`${r.r} ${r.m(v)}`]);t.p.position.set(0,.3,2.7);t.p.rotation.x=-1.25};
+function tab2(){const r=RD[rd];resultado(['loja',r.r],torres.filter(t=>t.viva&&vals(t).length).map(t=>[t.n,r.m(vals(t))]))}
+function rodada2(n){rd=n;puxou=false;const r=RD[n];sql([...(r.w?[['WHERE valor >= 10',1]]:[]),['GROUP BY loja',1],['HAVING '+r.h,1]]);if(!r.w)acende(0);torres.forEach(t=>{t.viva=true;t.longe=false;t.g.visible=true;t.g.rotation.set(0,0,0);t.g.position.y=0;t.cs.forEach((c,k)=>{c.on=true;c.c.visible=true;c.c.scale.setScalar(1);c.c.position.y=k*1.5});mostra(t);M.anima(.6,k=>t.g.scale.setScalar(Math.max(.01,M.mola(k))),()=>t.g.scale.setScalar(1))});tab2();aW.mostra(!!r.w);livre=true;M.fala(r.fala)}
+function puxaW(){if(puxou)return;puxou=true;aW.puxa();acende(0,1);torres.forEach(t=>{let k=0;t.cs.forEach(c=>{if(c.v<10){c.on=false;M.estouro(V(t.x,c.c.position.y+.7,TZ),0xff5d73,8);M.anima(.4,e=>c.c.scale.setScalar(Math.max(.01,1-e)),()=>c.c.visible=false)}else{const de=c.c.position.y,pa=k++*1.5;M.anima(.8,e=>c.c.position.y=de+(pa-de)*M.suave(e),()=>c.c.position.y=pa)}});M.depois(.8,()=>mostra(t))});M.depois(.85,()=>{M.som('bloco');M.treme(.25);tab2()});M.fala('As caixas de 5 sumiram, e as torres encolheram.','Só agora o HAVING olha. Derrube as que têm menos de 3.')}
+function bate(t){const r=RD[rd],v=r.m(vals(t));if(r.w&&!puxou){t.bravo=1.2;M.som('errado');M.empurra(V(t.x,0,TZ));return M.fala('Calma: o WHERE vem antes do grupo. Puxe a alavanca rosa.')}
+ if(v>=r.min){t.bravo=1.2;M.som('errado');M.empurra(V(t.x,0,TZ));return M.fala(r.r==='SUM'?`Soma ${v}. Cumpre a regra, então a torre fica.`:`Tem ${v}. Cumpre a regra, então a torre fica.`)}
+ t.viva=false;M.som('dano');M.treme(.5);acende(r.w?2:1);M.estouro(V(t.x,2,TZ),CL[t.n][0],26,9);const l=t.x<P.pos.x?1:-1;M.anima(.8,k=>{t.g.rotation.z=l*k*k*1.5;t.g.position.y=-k*k*2},()=>t.g.visible=false);tab2();
+ if(torres.some(k=>k.viva&&r.m(vals(k))<r.min)){if(rd===1&&t.n==='Sul')M.fala('A mais alta caiu! Tem 4 caixas, mas soma só 30.');return}
+ livre=false;M.confete(P.pos.clone().setY(3),50);if(rd<2)return M.depois(2.4,()=>rodada2(rd+1));
+ feito2=true;M.depois(1.5,()=>carta('HAVING','O WHERE tirou caixas antes de existir torre. O HAVING derrubou torres inteiras, depois de contar.','WHERE valor >= 10 GROUP BY loja HAVING COUNT(*) >= 3','Condição com COUNT ou SUM vai no HAVING. No WHERE, dá erro.',()=>{ganha(2);entraArena('chefe')}))}
+/* ========== SEGREDO: a capivara, atrás da árvore do começo. Achou, ela vai junto ========== */
+const capi=new T.Group();{const c=0x9a6a3f;bloco(capi,.8,.7,1.3,c,0,.65,0);bloco(capi,.6,.55,.6,0xa97848,0,1,.8);bloco(capi,.5,.3,.2,0x5e3d22,0,.9,1.12);for(const s of[-1,1]){bloco(capi,.14,.14,.1,0x5e3d22,s*.24,1.32,.62);bloco(capi,.08,.1,.05,0x1b1430,s*.31,1.08,.95,{liso:1});for(const z of[-.45,.45])bloco(capi,.2,.32,.2,0x5e3d22,s*.26,.16,z)}bloco(capi,.34,.3,.34,0xff9a2f,0,1.42,.75,{liso:1});bloco(capi,.08,.14,.08,0x3f8d35,0,1.62,.75,{liso:1});capi.position.set(-11.2,0,7.7);capi.rotation.y=2.2;cena.add(capi)}
+let amiga=false;const bicho=(dt,t)=>{const p=capi.position;if(!amiga){if(M.modo==='jogo'&&!M.naArena()&&M.dist(p,P.pos)<2.3){amiga=true;M.som('fase');M.confete(p.clone().setY(2),50);M.fala('Você achou a Capivara Distinta! Só existe uma. Ela vai com você.')}return}
+ const x=P.pos.x-Math.sin(P.dir)*1.9+Math.cos(P.dir)*.9,z=P.pos.z-Math.cos(P.dir)*1.9-Math.sin(P.dir)*.9,d=Math.hypot(x-p.x,z-p.z),k=d>14?1:1-Math.exp(-dt*5);if(d>.25)capi.rotation.y=Math.atan2(P.pos.x-p.x,P.pos.z-p.z);p.x+=(x-p.x)*k;p.z+=(z-p.z)*k;p.y+=(P.pos.y+(d>.4?Math.abs(Math.sin(t*13))*.28:0)-p.y)*Math.min(1,dt*12)};
+/* ---------- tecla E, quadro e começo ---------- */
+const pegavel=()=>f1&&!feito1?caixas.filter(c=>!c.fora).map(c=>({x:c.g[rod].position.x,z:c.g[rod].position.z,d:2.1,f:()=>{P.carga=c.g[rod];M.som('pega')}})):[];
+const alvo=()=>{if(P.pos.z>-21){if(P.carga)return M.perto([{x:0,z:MZ,y:5.4,d:3.4,f:carimba}]);return M.perto(pegavel())}return rd===2&&livre&&!puxou?M.perto([{x:0,z:-56,f:puxaW}]):null};
+M.acao=()=>{if(M.acaoBase())return;const a=alvo();if(a)a.f();else if(P.carga){const g=P.carga;P.carga=null;g.position.set(Math.max(-11,Math.min(11,P.pos.x+Math.sin(P.dir)*1.2)),0,Math.max(-19,Math.min(8,P.pos.z+Math.cos(P.dir)*1.2)));M.som('tic')}};
+M.caiu=()=>{const c=caixas.find(k=>k.g.includes(P.carga));if(c){P.carga.position.set(c.casa[0],0,c.casa[1]);P.carga=null}};
+M.quadro=(dt,t)=>{const j=M.modo==='jogo'&&!M.naArena();if(j){if(!f1&&!feito1){f1=true;rodada1(0);M.fala('Quero uma linha por estado, sem repetir.','Pegue uma caixa com a tecla E e solte na máquina.')}if(P.pos.z<-47.5&&feito1&&!f2){f2=true;P.cp.set(0,.1,-49);rodada2(0)}
+  if(f2&&livre)for(const k of torres){k.bravo-=dt;const d=Math.hypot(k.x-P.pos.x,TZ-P.pos.z);/* torre que nasce ao meu lado só vale depois que eu me afasto */if(d>2)k.longe=true;if(k.viva&&k.longe&&k.bravo<=0&&P.pos.y<2&&d<1.65){bate(k);break}}}
+ bicho(dt,t);M.quadroBase(dt,t,j?alvo():null)};
+const inicio=[[0,.1,4],[0,.1,-49]];
+window.comecar=modo=>{const n=modo==='repetir'?0:M.prog();if(modo==='repetir')modo=null;for(let i=0;i<n;i++)andar(i,true);pinta();if(n>=1){feito1=f1=true;['MG Pix','SP Pix','MG TED','RJ Pix','SP TED'].forEach((k,i)=>poe(i,k,true))}$('bip').hidden=true;$('hud').hidden=false;if(modo||n>=2)return entraArena(modo||'chefe');P.pos.set(...inicio[n]);P.cp.set(...inicio[n]);P.dir=Math.PI;M.camJa();M.modo='jogo'};
+window.__t={P,M,caixas,torres,capi,ponte,get estado(){return{rod,rd,puxou,livre,feito1,feito2,amiga,vistos}}};
+})();

@@ -6,10 +6,11 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 Comando "hoje" de 30/12:
 
-- [ ] Edital: página da FGV e uma busca de notícia
-- [ ] Obra: HAVING e DISTINCT, poder novo de SQL já jogável
-- [ ] Surpresa pequena, de tipo diferente
-- [ ] `hoje.js` com 4 blocos
+- [x] Edital: busca de notícia feita (a página da FGV não abriu na sessão)
+- [x] Obra: HAVING e DISTINCT, poder novo de SQL já jogável
+- [x] Surpresa: capivara escondida que segue o jogador
+- [x] `hoje.js` com 4 blocos
+- [ ] Gravar as falas novas (`ferramentas/voz.py`)
 - [ ] Teste, publicação e diário
 
 **Avisos para o próximo:** todo tema novo precisa de frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
