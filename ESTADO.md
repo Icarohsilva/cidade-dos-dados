@@ -4,14 +4,9 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Pedido em 30/12: explicação "Do zero", para quem não entendeu nada.
+Nada em andamento.
 
-- [ ] Jeito novo no professor, "Do zero": cena concreta, depois a letra, depois o símbolo, depois um caso real
-- [ ] Aparece sozinho quando o mesmo assunto dá errado várias vezes
-- [ ] Conteúdo: lógica e estatística primeiro, depois os outros assuntos
-- [ ] Testes, vozes, publicação e diário
-
-**Avisos para o próximo:** todo tema novo precisa de frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
+**Avisos para o próximo:** todo tema novo precisa de explicação em `site/js/zero.js` ("Do zero"), frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
 ## Próximo passo
 
@@ -33,6 +28,7 @@ Obra de 31/12: português, o trilho da crase (G1.14). Fase nova, questões novas
 
 ## Diário (os 10 últimos, o mais novo em cima)
 
+- 30/12: "Do zero" (`site/js/zero.js`): 16 assuntos em história, símbolo e caso real, com aba própria no Meu dia. Aparece sozinha com 2 erros nas 5 últimas respostas. Ideia: do concreto para o abstrato (concreteness fading, doi 10.1007/s10648-014-9249-3).
 - 30/12: fase `e1-grupos`, DISTINCT e HAVING, com 8 aulas, treino, bancada, 12 questões e falas gravadas. A página da FGV não abriu na sessão; busca de notícia sem retificação. Em sessão com navegador já instalado, use `CHROME=/caminho`.
 - 29/12: prova da semana no domingo (primeira em 03/01), com I/II/III, V ou F, casos guardados, contas novas e relógio de 200 segundos por questão. Aba Edital com os 117 tópicos. Sábado virou reforço dos erros.
 - 29/12: fases de Probabilidade (`e4-prob`) e Lógica (`g3-logica`), com 24 aulas, treino, tabela-verdade na bancada e peças prontas em `pecas.js`. De 31 para 64 questões.
