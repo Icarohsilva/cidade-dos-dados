@@ -24,6 +24,7 @@ export function montadas(){const out=new Set(),p=(...l)=>l.forEach(x=>out.add(x)
   else{const t=tb(m.tab),l=[...new Set(t.rows.map(r=>m.col2==null?r[m.col]:r[m.col]+' '+r[m.col2]))];if(m.corta)p(`WHERE ${m.corta.txt}. Risque quem NÃO cumpre.`);if(m.tem)p(`HAVING ${m.tem.txt}. Risque a pilha que não cumpre.`);l.forEach(n=>{p(`Esta linha é do ${n}.`);N(1,5).forEach(k=>p(`Primeira linha: ${n}, ${k}.`));if(m.tira)p(`${n} é diferente de ${m.tira}. Fica.`)});if(m.tira)p(`WHERE ${t.cols[m.col]} <> '${m.tira}'. Risque quem é do ${m.tira}. Ainda tem ${m.tira} para riscar.`)}};
  QUESTOES.forEach(q=>{const m=q.mao||MAO[q.id];if(m&&!['conta','verdade'].includes(m.t))banc(q,m)});tr.forEach(q=>banc(q,q.mao));
  /* professor, leitura guiada e degraus */
+ for(const t in ZERO)for(const k of ZERO[t])p(k.f+' '+k.q,'Quase. '+k.e,k.s);
  for(const t in AULAS)for(const j in AULAS[t]){const a=AULAS[t][j];p(...a.f,a.t,a.fim)}M.DEGRAUS.forEach((d,i)=>i&&p(`Escada da prova, degrau ${i}: ${d}.`,`Degrau ${i}: ${d}.`));p('O texto cresce quando você acerta.','Antes de responder: clique na frase que diz o que a questão quer.','Isso é informação do caso. Procure a ordem: "assinale", "é", "a medida é"...','Cuidado: aqui quatro frases são verdadeiras. Você procura a FALSA.','É isso que ela quer. Agora volte ao texto só atrás do que precisa.');
  QUESTOES.forEach(q=>q.ctx&&p(q.ctx));
  /* prova de domingo: frases e combinações */

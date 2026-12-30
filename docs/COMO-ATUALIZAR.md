@@ -13,6 +13,7 @@ Guia curto para o Claude. Leia este arquivo primeiro e **só** os outros que a t
 | `site/js/novidades.js` | Eventos do dia e visuais | Quando quiser uma surpresa nova |
 | `site/js/treino.js` | Geradores de questão sem fim (`M.GERA`) | Quando o tema permitir gerar |
 | `site/js/aulas.js` | Os 4 jeitos de explicar cada tema (`AULAS`) | Todo tema novo ganha os seus |
+| `site/js/zero.js` | A explicação "Do zero" de cada tema (`ZERO`): cena, mudança, apelido (símbolo), regra e caso real | Todo tema novo ganha a sua. O teste falha sem ela |
 | `site/js/dominio.js`, `professor.js`, `laboratorio.js` | Medição, escolha do jeito e peças que se mexem | Só para corrigir ou criar peça nova |
 | `site/js/prova.js`, `frases.js`, `questoes-prova.js` | A prova de domingo | Todo tema novo traz frases e um caso guardado |
 | `site/js/edital.js` | Os 117 tópicos e a semana de cada um | Quando um tópico fica completo ou muda de semana |
@@ -41,6 +42,7 @@ Campos de aprendizagem:
 
 ## Tema novo
 
+0. A explicação `ZERO[tema]`, em `site/js/zero.js`. Escreva para quem nunca viu o assunto: história concreta primeiro, letra e símbolo só depois, caso real por último. A opção certa é a primeira da lista. Conta tem conferência em `k` ou `k0`. Aparece sozinha com 2 erros nas 5 últimas respostas, ou no segundo "não entendi".
 1. Quatro jeitos em `AULAS[tema]`: `demo`, `simples`, `dia`, `empresa`. Cada um pede uma **ação**, e `ok` diz quando ela foi feita. Não pode começar pronto.
 2. Um gerador em `M.GERA[tema]`, com o campo `mao`. Sem gerador não há desafio depois da aula.
 3. O material da prova de domingo, abaixo.

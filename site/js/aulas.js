@@ -1,7 +1,7 @@
 // AULAS: o mesmo assunto por quatro caminhos. Conteúdo puro, sem motor.
 // Cada jeito: f = falas do Bip (até 15 palavras), lab = peça do laboratório, t = o que eu faço, ok = quando está feito, fim = o que ficou.
 // O quinto jeito, "Na mão", é a bancada e não precisa de texto aqui.
-window.JEITOS={demo:'Ver acontecer',simples:'Número pequeno',dia:'Do dia a dia',empresa:'Caso de trabalho',mao:'Na mão'};
+window.JEITOS={zero:'Do zero',demo:'Ver acontecer',simples:'Número pequeno',dia:'Do dia a dia',empresa:'Caso de trabalho',mao:'Na mão'};
 (()=>{
 const troca=n=>s=>s.mexeu.size>=(n||1),deu=(...x)=>s=>x.every(k=>s.usou.has(k));
 window.AULAS={
