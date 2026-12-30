@@ -4,7 +4,12 @@ O bilhete de um Claude para o outro. Leia no começo, atualize ao começar uma e
 
 ## Fazendo agora
 
-Nada em andamento.
+Pedido em 30/12: explicação "Do zero", para quem não entendeu nada.
+
+- [ ] Jeito novo no professor, "Do zero": cena concreta, depois a letra, depois o símbolo, depois um caso real
+- [ ] Aparece sozinho quando o mesmo assunto dá errado várias vezes
+- [ ] Conteúdo: lógica e estatística primeiro, depois os outros assuntos
+- [ ] Testes, vozes, publicação e diário
 
 **Avisos para o próximo:** todo tema novo precisa de frases e de um caso guardado para a prova de domingo ("Prova de domingo", em `docs/COMO-ATUALIZAR.md`), senão o teste falha. fala nova funciona sem áudio, e é gravada depois ("Voz do Bip", em `docs/COMO-ATUALIZAR.md`). Peça nova na tela passa por `testes/celular.mjs`. Nas contas sorteadas de estatística, a pergunta sai na voz do navegador: são combinações demais para gravar.
 
